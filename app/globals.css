@@ -119,11 +119,52 @@ html,body{max-width:100%;overflow-x:hidden}
 .about-text{margin-top:1.5rem;display:grid;gap:1rem}
 .about-text p{color:#5a5c72;font-size:1rem;line-height:1.75;margin:0}
 
-/* FAQ Section - AEO/AI Optimized */
-.faq-section{padding:5rem 0}
-.faq-grid{margin-top:2.5rem}
-.faq-card{transition:all .2s ease}
-.faq-card:hover{border-color:#db3f4b;box-shadow:0 8px 30px rgba(219,63,75,.08)}
-.faq-card h3{color:#06072f}
-.faq-answer{color:#5a5c72}
-@media(max-width:767px){.faq-grid{grid-template-columns:1fr}.faq-card{padding:1.25rem}}
+/* FAQ Section - Redesigned */
+.faq-section-new{padding:6rem 0;background:#fff}
+.faq-header{margin-bottom:3rem}
+.faq-header-content{max-width:600px}
+.faq-badge{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;border-radius:999px;background:#fee9eb;padding:.5rem 1rem;color:#db3f4b;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.faq-header h2{font-family:var(--font-fraunces),serif;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:520;line-height:1.05;letter-spacing:-.03em;color:#06072f}
+.faq-header p{margin-top:1rem;color:#5a5c72;font-size:1.05rem;line-height:1.65}
+.faq-grid-new{display:grid;gap:1rem;grid-template-columns:1fr}
+.faq-card-new{display:flex;gap:1.25rem;border:1px solid #e8e8ed;border-radius:16px;background:#fafafa;padding:1.5rem;transition:all .25s ease}
+.faq-card-new:hover{border-color:#db3f4b;background:#fff;box-shadow:0 12px 40px rgba(6,7,47,.06)}
+.faq-card-icon{display:grid;width:48px;height:48px;flex:none;place-items:center;border-radius:12px;background:linear-gradient(135deg,#db3f4b 0%,#f3929a 100%);color:white;box-shadow:0 4px 12px rgba(219,63,75,.25)}
+.faq-card-content{flex:1;min-width:0}
+.faq-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.faq-card-new h3{font-family:var(--font-fraunces),serif;font-size:1.15rem;font-weight:550;line-height:1.3;color:#06072f;margin:0}
+.faq-highlight{flex:none;border-radius:8px;background:#06072f;padding:.35rem .7rem;color:white;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.faq-card-new .faq-answer{color:#5a5c72;font-size:.9rem;line-height:1.7;margin:0}
+@media(max-width:767px){.faq-section-new{padding:4rem 0}.faq-card-new{flex-direction:column;gap:1rem;padding:1.25rem}.faq-card-icon{width:42px;height:42px}.faq-card-header{flex-direction:column;gap:.6rem}.faq-highlight{align-self:flex-start}}
+
+/* Formula Section - Redesigned */
+.formula-section{padding:5rem 0;background:#f7f7f7}
+.formula-container{max-width:860px;margin:0 auto;border-radius:24px;background:#fff;padding:2.5rem;box-shadow:0 2px 24px rgba(6,7,47,.04)}
+.formula-header{display:flex;align-items:center;gap:1.25rem;margin-bottom:2rem}
+.formula-icon{display:grid;width:56px;height:56px;place-items:center;border-radius:14px;background:#06072f;color:white}
+.formula-badge{display:inline-block;margin-bottom:.25rem;color:#db3f4b;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.formula-header h2{font-family:var(--font-fraunces),serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:550;line-height:1.1;color:#06072f;margin:0}
+.formula-main{margin-bottom:2rem;border-radius:16px;background:#fafafa;padding:1.5rem}
+.formula-equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem .8rem}
+.formula-var{border-radius:8px;background:#fff;border:1px solid #e2e2e7;padding:.5rem .9rem;font-size:.85rem;font-weight:700;color:#06072f}
+.formula-var small{display:block;color:#5a5c72;font-size:.65rem;font-weight:500}
+.formula-op{color:#db3f4b;font-size:1.1rem;font-weight:700}
+.formula-result{border-radius:8px;background:#db3f4b;padding:.5rem 1.1rem;color:white;font-size:.9rem;font-weight:800}
+.formula-example{border:1px solid #e8e8ed;border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}
+.formula-example-header{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem;color:#06072f;font-weight:700;font-size:.95rem}
+.formula-example-header svg{color:#db3f4b}
+.formula-steps{display:grid;gap:.75rem}
+.formula-step{display:flex;align-items:flex-start;gap:1rem;border-radius:12px;background:#fafafa;padding:1rem 1.25rem}
+.step-num{display:grid;width:28px;height:28px;flex:none;place-items:center;border-radius:50%;background:#06072f;color:white;font-size:.75rem;font-weight:800}
+.step-content{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem}
+.step-label{flex:none;color:#06072f;font-size:.85rem;font-weight:700}
+.step-calc{color:#5a5c72;font-size:.82rem}
+.step-result{color:#06072f;font-size:.82rem;font-weight:600}
+.formula-step-final{background:linear-gradient(135deg,#06072f 0%,#1a1b4f 100%);color:white}
+.formula-step-final .step-num{background:#db3f4b;color:white}
+.formula-step-final .step-label{color:rgba(255,255,255,.7)}
+.step-final-value{font-family:var(--font-fraunces),serif;font-size:1.5rem;font-weight:600;color:white}
+.step-monthly{color:#f3929a;font-size:.8rem;font-weight:600}
+.formula-cta{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;background:#db3f4b;padding:.9rem 1.6rem;color:white;font-size:.9rem;font-weight:700;transition:all .2s}
+.formula-cta:hover{background:#c93642;opacity:1;transform:translateY(-2px);box-shadow:0 8px 24px rgba(219,63,75,.3)}
+@media(max-width:767px){.formula-section{padding:3.5rem 0}.formula-container{padding:1.75rem 1.25rem;border-radius:18px}.formula-header{gap:1rem}.formula-icon{width:48px;height:48px}.formula-equation{gap:.4rem .5rem}.formula-var{padding:.4rem .65rem;font-size:.75rem}.formula-op{font-size:.9rem}.formula-result{padding:.4rem .8rem;font-size:.8rem}.formula-step{flex-direction:column;gap:.6rem;padding:.9rem 1rem}.step-content{flex-direction:column;gap:.25rem}.step-final-value{font-size:1.3rem}}

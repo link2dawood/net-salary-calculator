@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BadgeEuro, BriefcaseBusiness, Gift, GraduationCap, HelpCircle, MinusCircle, Percent, ReceiptText, ShieldCheck, Utensils } from "lucide-react";
+import { ArrowRight, BadgeEuro, BriefcaseBusiness, Calculator, CircleDollarSign, Gift, GraduationCap, HelpCircle, Landmark, MinusCircle, Percent, PiggyBank, ReceiptText, ShieldCheck, TrendingDown, Utensils, Wallet } from "lucide-react";
 import { SalaryCalculator } from "@/components/salary-calculator";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -45,47 +45,66 @@ export default function Home() {
     <section className="bg-coral py-16 text-white"><div className="shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-sm font-bold uppercase tracking-[.14em] text-white/65">Hai una proposta di lavoro?</p><h2 className="mt-2 font-heading text-4xl md:text-5xl">Scopri quanto vale davvero.</h2></div><Link className="inline-flex h-13 items-center rounded-full bg-white px-7 text-base font-semibold text-ink" href="/calcolatore">Calcola la tua RAL</Link></div></section>
 
     {/* AI/AEO Optimized FAQ Section - Direct answers for AI extraction */}
-    <section id="domande-frequenti" className="faq-section section bg-surface" itemScope itemType="https://schema.org/FAQPage">
+    <section id="domande-frequenti" className="faq-section-new" itemScope itemType="https://schema.org/FAQPage">
       <div className="shell">
-        <div className="section-head">
-          <p className="eyebrow">Domande frequenti</p>
-          <h2>Come calcolare lo stipendio netto</h2>
-          <p>Risposte dirette alle domande più cercate sul calcolo del netto in Italia.</p>
+        <div className="faq-header">
+          <div className="faq-header-content">
+            <span className="faq-badge"><HelpCircle className="size-4" /> FAQ</span>
+            <h2>Domande frequenti</h2>
+            <p>Risposte dirette alle domande più cercate sul calcolo del netto in Italia.</p>
+          </div>
         </div>
-        <div className="faq-grid grid gap-4 md:grid-cols-2">
+        <div className="faq-grid-new">
           {[
             {
+              icon: Wallet,
               q: "Quanto netto rimane da 30.000 euro lordi?",
-              a: "Con una RAL di €30.000, lo stipendio netto annuo è circa €23.500-€24.000 (dipende dalla regione). Mensilmente sono circa €1.800-€1.850 netti su 13 mensilità. Il calcolo: €30.000 − €2.757 INPS − €4.300 circa di IRPEF e addizionali + detrazioni."
+              a: "Con una RAL di €30.000, lo stipendio netto annuo è circa €23.500-€24.000 (dipende dalla regione). Mensilmente sono circa €1.800-€1.850 netti su 13 mensilità. Il calcolo: €30.000 − €2.757 INPS − €4.300 circa di IRPEF e addizionali + detrazioni.",
+              highlight: "~€1.823/mese"
             },
             {
+              icon: Percent,
               q: "Quali sono le aliquote IRPEF 2026?",
-              a: "Le aliquote IRPEF 2026 sono: 23% per redditi fino a €28.000, 33% da €28.001 a €50.000, 43% oltre €50.000. Si applicano a scaglioni: ogni porzione di reddito è tassata con la sua aliquota."
+              a: "Le aliquote IRPEF 2026 sono: 23% per redditi fino a €28.000, 33% da €28.001 a €50.000, 43% oltre €50.000. Si applicano a scaglioni: ogni porzione di reddito è tassata con la sua aliquota.",
+              highlight: "23% · 33% · 43%"
             },
             {
+              icon: PiggyBank,
               q: "Quanto è il contributo INPS dipendente?",
-              a: "Il contributo INPS a carico del lavoratore dipendente è del 9,19% dello stipendio lordo. Per gli apprendisti è ridotto al 5,84%. Questi contributi finanziano pensione, malattia e disoccupazione."
+              a: "Il contributo INPS a carico del lavoratore dipendente è del 9,19% dello stipendio lordo. Per gli apprendisti è ridotto al 5,84%. Questi contributi finanziano pensione, malattia e disoccupazione.",
+              highlight: "9,19%"
             },
             {
+              icon: TrendingDown,
               q: "Cos'è il cuneo fiscale 2026?",
-              a: "Il cuneo fiscale 2026 riduce le tasse per redditi fino a €32.000: quota esente del 7,1%-4,8% per redditi fino a €20.000, detrazione fissa di €1.000 per redditi €20.000-€32.000. Aumenta il netto in busta."
+              a: "Il cuneo fiscale 2026 riduce le tasse per redditi fino a €32.000: quota esente del 7,1%-4,8% per redditi fino a €20.000, detrazione fissa di €1.000 per redditi €20.000-€32.000. Aumenta il netto in busta.",
+              highlight: "fino a €1.000"
             },
             {
+              icon: Calculator,
               q: "Come si calcola lo stipendio netto dalla RAL?",
-              a: "Formula: RAL − INPS (9,19%) = imponibile. Su questo applichi IRPEF (23%-33%-43%) + addizionale regionale. Sottrai le detrazioni (lavoro dipendente, cuneo fiscale, familiari). Il risultato è il netto annuo."
+              a: "Formula: RAL − INPS (9,19%) = imponibile. Su questo applichi IRPEF (23%-33%-43%) + addizionale regionale. Sottrai le detrazioni (lavoro dipendente, cuneo fiscale, familiari). Il risultato è il netto annuo.",
+              highlight: "RAL → Netto"
             },
             {
+              icon: Landmark,
               q: "Quanto è la detrazione lavoro dipendente?",
-              a: "La detrazione 2026 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €55.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare."
+              a: "La detrazione 2026 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €55.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare.",
+              highlight: "fino a €1.955"
             }
           ].map((faq, i) => (
-            <article key={i} className="faq-card rounded-2xl border border-ink/5 bg-white p-5 shadow-sm" itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-              <h3 className="mb-3 flex items-start gap-3 font-heading text-lg text-ink" itemProp="name">
-                <HelpCircle className="mt-0.5 size-5 shrink-0 text-coral" />
-                {faq.q}
-              </h3>
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <p className="faq-answer text-[15px] leading-relaxed text-ink/70" itemProp="text">{faq.a}</p>
+            <article key={i} className="faq-card-new" itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
+              <div className="faq-card-icon">
+                <faq.icon className="size-5" />
+              </div>
+              <div className="faq-card-content">
+                <div className="faq-card-header">
+                  <h3 itemProp="name">{faq.q}</h3>
+                  <span className="faq-highlight">{faq.highlight}</span>
+                </div>
+                <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                  <p className="faq-answer" itemProp="text">{faq.a}</p>
+                </div>
               </div>
             </article>
           ))}
@@ -94,23 +113,81 @@ export default function Home() {
     </section>
 
     {/* Quick Answer Box - Optimized for Google AI Overview extraction */}
-    <section className="section bg-white" aria-label="Risposta rapida">
+    <section className="formula-section" aria-label="Risposta rapida">
       <div className="shell">
-        <div className="quick-answer mx-auto max-w-3xl rounded-2xl border-2 border-coral/20 bg-coral/5 p-6 md:p-8" itemScope itemType="https://schema.org/HowTo">
+        <div className="formula-container" itemScope itemType="https://schema.org/HowTo">
           <meta itemProp="name" content="Come calcolare lo stipendio netto in Italia" />
-          <h2 className="mb-4 font-heading text-2xl text-ink">Formula rapida: da lordo a netto</h2>
-          <div className="space-y-3 text-[15px] leading-relaxed text-ink/80" itemProp="description">
-            <p><strong>Stipendio netto</strong> = RAL − INPS (9,19%) − IRPEF − Addizionale regionale + Detrazioni</p>
-            <p><strong>Esempio con €30.000 RAL:</strong></p>
-            <ol className="ml-5 list-decimal space-y-1">
-              <li itemProp="step">€30.000 − €2.757 (INPS 9,19%) = €27.243 imponibile</li>
-              <li itemProp="step">IRPEF: €6.266 (23% su €27.243) + addizionale regionale ~€400</li>
-              <li itemProp="step">Detrazioni lavoro dipendente: ~€1.600 + cuneo fiscale: ~€1.000</li>
-              <li itemProp="step">Netto annuo: ~€23.700 → <strong>€1.823/mese su 13 mensilità</strong></li>
-            </ol>
+
+          <div className="formula-header">
+            <div className="formula-icon">
+              <Calculator className="size-6" />
+            </div>
+            <div>
+              <span className="formula-badge">Formula 2026</span>
+              <h2>Da lordo a netto</h2>
+            </div>
           </div>
-          <Link href="/calcolatore" className="mt-5 inline-flex items-center gap-2 font-semibold text-coral hover:underline">
-            Calcola il tuo netto esatto →
+
+          <div className="formula-main" itemProp="description">
+            <div className="formula-equation">
+              <span className="formula-var">RAL</span>
+              <span className="formula-op">−</span>
+              <span className="formula-var">INPS <small>9,19%</small></span>
+              <span className="formula-op">−</span>
+              <span className="formula-var">IRPEF</span>
+              <span className="formula-op">−</span>
+              <span className="formula-var">Addiz.</span>
+              <span className="formula-op">+</span>
+              <span className="formula-var">Detraz.</span>
+              <span className="formula-op">=</span>
+              <span className="formula-result">Netto</span>
+            </div>
+          </div>
+
+          <div className="formula-example">
+            <div className="formula-example-header">
+              <CircleDollarSign className="size-5" />
+              <span>Esempio con €30.000 RAL</span>
+            </div>
+            <div className="formula-steps">
+              <div className="formula-step" itemProp="step">
+                <span className="step-num">1</span>
+                <div className="step-content">
+                  <span className="step-label">Contributi INPS</span>
+                  <span className="step-calc">€30.000 − €2.757 (9,19%)</span>
+                  <span className="step-result">= €27.243 imponibile</span>
+                </div>
+              </div>
+              <div className="formula-step" itemProp="step">
+                <span className="step-num">2</span>
+                <div className="step-content">
+                  <span className="step-label">IRPEF + Addizionali</span>
+                  <span className="step-calc">€6.266 (23%) + ~€400 regionale</span>
+                  <span className="step-result">= €6.666 imposte</span>
+                </div>
+              </div>
+              <div className="formula-step" itemProp="step">
+                <span className="step-num">3</span>
+                <div className="step-content">
+                  <span className="step-label">Detrazioni</span>
+                  <span className="step-calc">€1.600 lavoro + €1.000 cuneo</span>
+                  <span className="step-result">= €2.600 risparmio</span>
+                </div>
+              </div>
+              <div className="formula-step formula-step-final" itemProp="step">
+                <span className="step-num"><Wallet className="size-4" /></span>
+                <div className="step-content">
+                  <span className="step-label">Stipendio netto</span>
+                  <span className="step-final-value">€23.700/anno</span>
+                  <span className="step-monthly">€1.823/mese su 13 mensilità</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <Link href="/calcolatore" className="formula-cta">
+            <span>Calcola il tuo netto esatto</span>
+            <ArrowRight className="size-5" />
           </Link>
         </div>
       </div>
