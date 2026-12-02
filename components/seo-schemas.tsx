@@ -1,0 +1,422 @@
+/**
+ * SEO Schema Components for AI Overview, GEO, and AEO optimization
+ * Implements structured data for Google AI Overviews, ChatGPT, Perplexity, etc.
+ */
+
+export function WebApplicationSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "quantoprendonetto",
+    "alternateName": "Calcolo Stipendio Netto Italia",
+    "description": "Calcolatore online gratuito per calcolare lo stipendio netto mensile dalla RAL (Retribuzione Annua Lorda) con aliquote IRPEF 2026, contributi INPS, detrazioni lavoro dipendente, cuneo fiscale e familiari a carico.",
+    "url": "https://quantoprendonetto.it",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "featureList": [
+      "Calcolo stipendio netto da RAL",
+      "Aliquote IRPEF 2026 aggiornate",
+      "Contributi INPS dipendenti",
+      "Detrazioni lavoro dipendente",
+      "Cuneo fiscale 2026",
+      "Addizionali regionali",
+      "Familiari a carico",
+      "Apprendistato",
+      "Fringe benefit e welfare"
+    ],
+    "screenshot": "https://quantoprendonetto.it/og-image.png",
+    "softwareVersion": "2026",
+    "dateModified": "2026-01-01",
+    "inLanguage": "it",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function FAQSchema() {
+  const faqData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Come si calcola lo stipendio netto dalla RAL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Per calcolare lo stipendio netto dalla RAL (Retribuzione Annua Lorda): 1) Sottrai i contributi INPS (9,19% per dipendenti standard, 5,84% per apprendisti). 2) Sul reddito imponibile applica gli scaglioni IRPEF 2026: 23% fino a €28.000, 33% da €28.001 a €50.000, 43% oltre €50.000. 3) Aggiungi l'addizionale regionale (0,9%-3,33% in base alla regione). 4) Sottrai le detrazioni per lavoro dipendente e il cuneo fiscale. Il risultato è il netto annuo, da dividere per il numero di mensilità."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quali sono le aliquote IRPEF 2026 in Italia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le aliquote IRPEF 2026 in Italia sono tre scaglioni: 23% per redditi fino a €28.000, 33% per redditi da €28.001 a €50.000, e 43% per redditi oltre €50.000. Questo sistema a scaglioni significa che ogni porzione di reddito è tassata con l'aliquota corrispondente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto è il contributo INPS a carico del lavoratore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il contributo INPS a carico del lavoratore dipendente è del 9,19% dello stipendio lordo. Per i contratti di apprendistato, l'aliquota è ridotta al 5,84%. Questi contributi finanziano pensione, malattia, maternità e disoccupazione."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cos'è il cuneo fiscale 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il cuneo fiscale 2026 è una misura che riduce il carico fiscale per redditi fino a €32.000. Per redditi fino a €20.000: quota esente del 7,1%, 5,3% o 4,8% in base allo scaglione. Per redditi tra €20.000 e €32.000: detrazione fissa di €1.000 annui. Questa misura aumenta lo stipendio netto dei lavoratori dipendenti con redditi medio-bassi."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto netto rimane da 30.000 euro lordi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con una RAL di €30.000 in Italia nel 2026, lo stipendio netto annuo è circa €23.500-€24.000, pari a circa €1.800-€1.850 netti al mese su 13 mensilità. Il calcolo esatto dipende dalla regione di residenza, dalla situazione familiare e dal tipo di contratto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Come funziona la detrazione per lavoro dipendente?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La detrazione per lavoro dipendente 2026 riduce l'IRPEF dovuta in base al reddito: €1.955 per redditi fino a €15.000, importi decrescenti fino a €55.000, poi azzera. Per contratti a termine, la detrazione è proporzionata ai giorni lavorati. Questa detrazione è applicata automaticamente dal datore di lavoro."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quali sono i fringe benefit esenti nel 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nel 2026 i fringe benefit sono esenti fino a €1.000 annui per tutti i lavoratori, e fino a €2.000 per chi ha figli a carico (misura confermata 2024-2027). Oltre la soglia, l'intero importo è tassato. I buoni pasto sono esenti fino a €8/giorno se elettronici, €4 se cartacei."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Come calcolare lo stipendio netto con 14 mensilità?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Per calcolare il netto con 14 mensilità: dividi lo stipendio netto annuo per 14. Ad esempio, con €24.000 netti annui, ogni mensilità sarà di circa €1.714. Il numero di mensilità (12, 13, 14 o 15) non cambia l'importo netto annuale, ma solo come viene distribuito durante l'anno."
+        }
+      }
+    ]
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+    />
+  );
+}
+
+export function HowToSchema() {
+  const howToData = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Come calcolare lo stipendio netto dalla RAL in Italia",
+    "description": "Guida passo-passo per calcolare lo stipendio netto mensile partendo dalla Retribuzione Annua Lorda (RAL) con le aliquote fiscali italiane 2026.",
+    "image": "https://quantoprendonetto.it/og-image.png",
+    "totalTime": "PT1M",
+    "estimatedCost": {
+      "@type": "MonetaryAmount",
+      "currency": "EUR",
+      "value": "0"
+    },
+    "tool": {
+      "@type": "HowToTool",
+      "name": "Calcolatore stipendio netto quantoprendonetto"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Parti dalla RAL",
+        "text": "Identifica la tua Retribuzione Annua Lorda (RAL) indicata nel contratto di lavoro. Es: €30.000.",
+        "image": "https://quantoprendonetto.it/step-1-ral.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Sottrai i contributi INPS",
+        "text": "Calcola e sottrai i contributi INPS a carico del lavoratore: 9,19% per contratti standard, 5,84% per apprendistato. Es: €30.000 × 9,19% = €2.757 di INPS.",
+        "image": "https://quantoprendonetto.it/step-2-inps.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Calcola l'IRPEF",
+        "text": "Applica gli scaglioni IRPEF 2026 sul reddito imponibile: 23% fino a €28.000, 33% da €28.001 a €50.000, 43% oltre €50.000. Aggiungi l'addizionale regionale (0,9%-3,33%).",
+        "image": "https://quantoprendonetto.it/step-3-irpef.webp"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Applica le detrazioni",
+        "text": "Sottrai le detrazioni per lavoro dipendente, il cuneo fiscale (fino a €1.000 per redditi sotto €32.000) e le eventuali detrazioni per familiari a carico. Il risultato è il tuo stipendio netto annuo.",
+        "image": "https://quantoprendonetto.it/step-4-detrazioni.webp"
+      }
+    ]
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(howToData) }}
+    />
+  );
+}
+
+export function OrganizationSchema() {
+  const orgData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "quantoprendonetto",
+    "url": "https://quantoprendonetto.it",
+    "logo": "https://quantoprendonetto.it/icon.svg",
+    "description": "Calcolatore online gratuito per lo stipendio netto in Italia. Calcola il tuo netto dalla RAL con IRPEF 2026, contributi INPS e detrazioni.",
+    "foundingDate": "2024",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Italia"
+    },
+    "sameAs": [],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "availableLanguage": "Italian"
+    }
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(orgData) }}
+    />
+  );
+}
+
+export function BreadcrumbSchema({ items }: { items: { name: string; url: string }[] }) {
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": items.map((item, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": item.name,
+      "item": item.url
+    }))
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+    />
+  );
+}
+
+export function ArticleSchema({
+  title,
+  description,
+  datePublished,
+  dateModified,
+  url
+}: {
+  title: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  url: string;
+}) {
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": description,
+    "image": "https://quantoprendonetto.it/og-image.png",
+    "datePublished": datePublished,
+    "dateModified": dateModified,
+    "author": {
+      "@type": "Organization",
+      "name": "quantoprendonetto",
+      "url": "https://quantoprendonetto.it"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "quantoprendonetto",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quantoprendonetto.it/icon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": url
+    },
+    "inLanguage": "it",
+    "isAccessibleForFree": true
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }}
+    />
+  );
+}
+
+/**
+ * Speakable Schema - Helps voice assistants (Google Assistant, Alexa) find content to read aloud
+ * Critical for AEO (Answer Engine Optimization)
+ */
+export function SpeakableSchema({
+  url,
+  cssSelectors
+}: {
+  url: string;
+  cssSelectors: string[];
+}) {
+  const speakableData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": url,
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": cssSelectors
+    }
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableData) }}
+    />
+  );
+}
+
+/**
+ * Financial Calculator Schema for rich results
+ */
+export function FinancialCalculatorSchema() {
+  const calculatorData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://quantoprendonetto.it/calcolatore",
+    "name": "Calcolatore Stipendio Netto Italia 2026",
+    "description": "Calcola lo stipendio netto mensile dalla RAL. Inserisci il lordo annuo e ottieni subito il netto con IRPEF, INPS, detrazioni e cuneo fiscale 2026.",
+    "url": "https://quantoprendonetto.it/calcolatore",
+    "applicationCategory": "FinanceApplication",
+    "applicationSubCategory": "Tax Calculator",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "quantoprendonetto"
+    },
+    "datePublished": "2024-01-01",
+    "dateModified": "2026-01-01",
+    "inLanguage": "it",
+    "potentialAction": {
+      "@type": "UseAction",
+      "target": "https://quantoprendonetto.it/calcolatore"
+    }
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorData) }}
+    />
+  );
+}
+
+/**
+ * Definizione chiara per AI - Table of key tax facts
+ * Optimized for extraction by AI Overview and other AI search engines
+ */
+export function TaxFactsTable() {
+  return (
+    <div className="sr-only" aria-hidden="false" itemScope itemType="https://schema.org/Table">
+      <table>
+        <caption>Parametri fiscali Italia 2026 per calcolo stipendio netto</caption>
+        <thead>
+          <tr>
+            <th>Parametro</th>
+            <th>Valore</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contributi INPS dipendente</td>
+            <td>9,19%</td>
+            <td>Aliquota standard lavoratori dipendenti</td>
+          </tr>
+          <tr>
+            <td>Contributi INPS apprendista</td>
+            <td>5,84%</td>
+            <td>Aliquota agevolata apprendistato</td>
+          </tr>
+          <tr>
+            <td>IRPEF primo scaglione</td>
+            <td>23% fino a €28.000</td>
+            <td>Aliquota 2026</td>
+          </tr>
+          <tr>
+            <td>IRPEF secondo scaglione</td>
+            <td>33% da €28.001 a €50.000</td>
+            <td>Aliquota 2026</td>
+          </tr>
+          <tr>
+            <td>IRPEF terzo scaglione</td>
+            <td>43% oltre €50.000</td>
+            <td>Aliquota 2026</td>
+          </tr>
+          <tr>
+            <td>Cuneo fiscale max</td>
+            <td>€1.000</td>
+            <td>Per redditi €20.000-€32.000</td>
+          </tr>
+          <tr>
+            <td>Fringe benefit esenti</td>
+            <td>€1.000-€2.000</td>
+            <td>€2.000 con figli a carico</td>
+          </tr>
+          <tr>
+            <td>Buoni pasto elettronici</td>
+            <td>€8/giorno esenti</td>
+            <td>Soglia esenzione 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}

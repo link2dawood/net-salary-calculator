@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="64" viewBox="0 0 420 64" role="img" aria-labelledby="title">
+  <title id="title">quantoprendonetto</title>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#06072f"/>
+  <circle cx="52" cy="51" r="11" fill="#db3f4b"/>
+  <text x="17" y="45" fill="#fff" font-family="Georgia,serif" font-size="39" font-weight="700">Q</text>
+  <text x="78" y="41" fill="#06072f" font-family="Georgia,serif" font-size="31" font-weight="700">quanto</text>
+  <text x="182" y="41" fill="#db3f4b" font-family="Georgia,serif" font-size="31" font-weight="700">prendo</text>
+  <text x="285" y="41" fill="#06072f" font-family="Georgia,serif" font-size="31" font-weight="700">netto</text>
+</svg>
