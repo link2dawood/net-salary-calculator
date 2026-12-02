@@ -1,0 +1,60 @@
+name: Build and Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js app
+        run: npm run build
+
+      - name: Generate static sitemap
+        run: |
+          # Start the production server in background
+          npm run start &
+          SERVER_PID=$!
+
+          # Wait for server to be ready
+          sleep 5
+
+          # Fetch the sitemap and save it
+          curl -s http://localhost:3000/sitemap.xml > public/sitemap.xml
+
+          # Kill the server
+          kill $SERVER_PID 2>/dev/null || true
+
+      - name: Check for sitemap changes
+        id: sitemap-check
+        run: |
+          if git diff --quiet public/sitemap.xml 2>/dev/null; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push sitemap
+        if: steps.sitemap-check.outputs.changed == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add public/sitemap.xml
+          git commit -m "chore: update sitemap.xml [skip ci]"
+          git push

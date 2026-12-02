@@ -8,6 +8,6 @@ export function BrandLogo({light=false}:{light?:boolean}){
       <path d="M27 27l7.5 7.5" className="brand-mark-tail" strokeWidth="5" strokeLinecap="round"/>
       <circle cx="35" cy="35" r="4" className="brand-mark-dot"/>
     </svg>
-    <span className="brand-wordmark"><span>quanto</span><strong>prendo</strong><span>netto</span></span>
+    <span className="brand-wordmark"><span>Quanto</span><strong>Prendo</strong><span>Netto</span></span>
   </Link>
 }
