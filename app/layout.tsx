@@ -9,7 +9,7 @@ const heading = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], disp
 
 export const metadata: Metadata = {
   title: { default: "quantoprendonetto | Calcolo stipendio netto 2026", template: "%s | quantoprendonetto" },
-  description: "Calcola gratis il tuo stipendio netto 2026 dalla RAL, con IRPEF, INPS e detrazioni.",
+  description: "Calcola gratis lo stipendio netto 2026 dalla RAL con INPS, IRPEF e detrazioni.",
   applicationName: "quantoprendonetto",
   metadataBase: new URL("https://quantoprendonetto.it"),
   alternates: { canonical: "/" },
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
     locale: "it_IT",
     siteName: "quantoprendonetto",
     title: "Calcola Stipendio Netto dalla RAL | IRPEF 2026 | quantoprendonetto",
-    description: "Quanto rimane netto? Calcola lo stipendio netto dalla RAL: IRPEF 23%-33%-43%, INPS 9,19%, detrazioni, cuneo fiscale 2026. Risultato immediato, gratis.",
+    description: "Calcola lo stipendio netto dalla RAL con IRPEF 2026, INPS, detrazioni e cuneo fiscale.",
     url: "https://quantoprendonetto.it",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Calcolatore stipendio netto Italia 2026 - Da RAL a netto mensile" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Calcola Stipendio Netto dalla RAL | IRPEF 2026",
-    description: "Quanto rimane netto da €30.000 lordi? Calcola subito con IRPEF 2026, INPS, detrazioni. Gratuito.",
+    description: "Calcola subito il netto da €30.000 lordi con IRPEF 2026, INPS e detrazioni.",
     images: ["/og-image.png"],
     creator: "@quantoprendonetto",
   },

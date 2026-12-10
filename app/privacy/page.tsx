@@ -44,7 +44,7 @@ export default function Privacy() {
               <p>Hai domande?</p>
               <h2>Contattaci per qualsiasi chiarimento sulla privacy.</h2>
             </div>
-            <a href="mailto:feedback@quantoprendonetto.it">quantoprendonetti@gmail.com</a>
+            <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>
           </div>
 
           <div className="related-links">
