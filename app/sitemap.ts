@@ -44,26 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
-    // About page - E-E-A-T signal
-    {
-      url: `${baseUrl}/chi-siamo`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
     // Privacy policy
     {
       url: `${baseUrl}/privacy`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
-    },
-    // Anchor sections for FAQ (helps AI crawlers find specific content)
-    {
-      url: `${baseUrl}/#domande-frequenti`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.85,
     },
   ];
 }

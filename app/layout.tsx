@@ -9,7 +9,7 @@ const heading = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], disp
 
 export const metadata: Metadata = {
   title: { default: "quantoprendonetto | Calcolo stipendio netto 2026", template: "%s | quantoprendonetto" },
-  description: "Calcola lo stipendio netto mensile dalla RAL con aliquote IRPEF 2026, contributi INPS 9,19%, detrazioni lavoro dipendente, cuneo fiscale e familiari a carico. Gratuito e aggiornato.",
+  description: "Calcola gratis il tuo stipendio netto 2026 dalla RAL, con IRPEF, INPS e detrazioni.",
   applicationName: "quantoprendonetto",
   metadataBase: new URL("https://quantoprendonetto.it"),
   alternates: { canonical: "/" },
