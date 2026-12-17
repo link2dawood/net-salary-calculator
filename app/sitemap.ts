@@ -44,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
+    // About us
+    {
+      url: `${baseUrl}/chi-siamo`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
     // Privacy policy
     {
       url: `${baseUrl}/privacy`,
