@@ -24,7 +24,7 @@ export default function Privacy() {
       <main className="standalone-page">
         <section className="shell">
           <div className="standalone-hero">
-            <p className="eyebrow">Ultimo aggiornamento: Dicembre 2026</p>
+            <p className="eyebrow">Ultimo aggiornamento: Dicembre 2027</p>
             <h1>Privacy policy</h1>
             <p>La tua privacy è importante. Questo sito è progettato per funzionare senza raccogliere dati personali: tutti i calcoli avvengono nel tuo browser.</p>
           </div>
@@ -52,7 +52,7 @@ export default function Privacy() {
             <div>
               <Link href="/chi-siamo">Chi siamo</Link>
               <Link href="/calcolatore">Calcolatore</Link>
-              <Link href="/guida-2026">Guida 2026</Link>
+              <Link href="/guida-2027">Guida 2027</Link>
             </div>
           </div>
         </section>

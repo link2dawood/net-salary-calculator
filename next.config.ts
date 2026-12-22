@@ -29,9 +29,11 @@ const nextConfig: NextConfig = {
       { source: "/netto", destination: "/calcolatore", permanent: true },
 
       // Guide variations
-      { source: "/guida", destination: "/guida-2026", permanent: false },
-      { source: "/guide", destination: "/guida-2026", permanent: true },
-      { source: "/guide-2026", destination: "/guida-2026", permanent: true },
+      { source: "/guida", destination: "/guida-2027", permanent: false },
+      { source: "/guide", destination: "/guida-2027", permanent: true },
+      { source: "/guide-2027", destination: "/guida-2027", permanent: true },
+      { source: "/guida-2026", destination: "/guida-2027", permanent: false },
+      { source: "/guide-2026", destination: "/guida-2027", permanent: true },
 
       // How it works variations
       { source: "/come-si-usa", destination: "/come-funziona", permanent: true },
@@ -42,8 +44,9 @@ const nextConfig: NextConfig = {
       { source: "/calcolo-netto", destination: "/calcolatore", permanent: true },
       { source: "/stipendio-netto", destination: "/calcolatore", permanent: true },
       { source: "/ral", destination: "/calcolatore", permanent: true },
-      { source: "/irpef", destination: "/guida-2026", permanent: true },
-      { source: "/irpef-2026", destination: "/guida-2026", permanent: true },
+      { source: "/irpef", destination: "/guida-2027", permanent: true },
+      { source: "/irpef-2026", destination: "/guida-2027", permanent: true },
+      { source: "/irpef-2027", destination: "/guida-2027", permanent: true },
 
       // About page variations
       { source: "/about", destination: "/chi-siamo", permanent: true },

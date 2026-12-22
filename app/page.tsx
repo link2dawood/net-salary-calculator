@@ -24,8 +24,8 @@ export default function Home() {
 
     <PageHeader dark />
     <section id="top" className="hero hero-original"><div className="shell grid min-h-[680px] items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.1fr_.9fr]">
-      <div className="hero-copy"><p className="hero-kicker">Aliquote IRPEF 2026 aggiornate</p><h1>Dal lordo al netto, in un minuto.</h1><p className="hero-intro">Inserisci la RAL e calcola il tuo stipendio netto mensile con INPS, IRPEF, addizionali e detrazioni.</p><div className="hero-actions"><Link className="hero-primary" href="/calcolatore">Calcola il tuo netto</Link><Link className="hero-secondary" href="/come-funziona">Come si calcola</Link></div><div className="hero-benefits"><div><strong>Preciso</strong><span>Regole fiscali 2026</span></div><div><strong>Veloce</strong><span>Risultato immediato</span></div><div><strong>Completo</strong><span>Famiglia e benefit</span></div><div><strong>Gratuito</strong><span>Nessuna registrazione</span></div></div></div>
-      <div className="hero-payslip-wrap"><div className="hero-payslip-image"><Image src="/hero-calculator.png" alt="Esempio calcolo stipendio netto: da €30.000 RAL a €1.814 netti al mese con IRPEF, INPS e addizionali 2026" width={1080} height={1080} priority sizes="(max-width: 1024px) 80vw, 560px" /></div></div>
+      <div className="hero-copy"><p className="hero-kicker">Aliquote IRPEF 2027 aggiornate</p><h1>Dal lordo al netto, in un minuto.</h1><p className="hero-intro">Inserisci la RAL e calcola il tuo stipendio netto mensile con INPS, IRPEF, addizionali e detrazioni.</p><div className="hero-actions"><Link className="hero-primary" href="/calcolatore">Calcola il tuo netto</Link><Link className="hero-secondary" href="/come-funziona">Come si calcola</Link></div><div className="hero-benefits"><div><strong>Preciso</strong><span>Regole fiscali 2027</span></div><div><strong>Veloce</strong><span>Risultato immediato</span></div><div><strong>Completo</strong><span>Famiglia e benefit</span></div><div><strong>Gratuito</strong><span>Nessuna registrazione</span></div></div></div>
+      <div className="hero-payslip-wrap"><div className="hero-payslip-image"><Image src="/hero-calculator.png" alt="Esempio calcolo stipendio netto: da €30.000 RAL a €1.814 netti al mese con IRPEF, INPS e addizionali 2027" width={1080} height={1080} priority sizes="(max-width: 1024px) 80vw, 560px" /></div></div>
     </div></section>
     <section id="calcolatore" className="section bg-surface"><div className="shell"><div className="section-head"><p className="eyebrow">Simulatore stipendio</p><h2>Quanto guadagni davvero?</h2><p>Inserisci i dati della tua situazione: il risultato si aggiorna mentre compili.</p></div><SalaryCalculator /></div></section>
     <section id="come-funziona" className="method-section"><div className="shell method-panel"><div className="method-heading"><div><p>In 4 passaggi</p><h2>Come si calcola il netto</h2></div><Link href="/calcolatore">Prova il calcolatore</Link></div><div className="method-grid">{[
@@ -34,8 +34,8 @@ export default function Home() {
       {n:"03",icon:Percent,title:"Calcola l’IRPEF",text:"Tre scaglioni sul reddito imponibile, più le addizionali regionali.",tag:"23% · 33% · 43%"},
       {n:"04",icon:MinusCircle,title:"Sottrai le detrazioni",text:"Lavoro dipendente, cuneo fiscale e familiari riducono l’imposta.",tag:"= il tuo netto"},
     ].map((x)=><article className="method-card" key={x.n}><div className="method-card-top"><span className="method-icon"><x.icon/></span><b>{x.n}</b></div><h3>{x.title}</h3><p>{x.text}</p><small>{x.tag}</small></article>)}</div></div></section>
-    <section id="guida" className="knowledge-section"><div className="shell"><div className="knowledge-heading"><div><p>Da sapere</p><h2>Guida al calcolo 2026</h2></div><Link href="/guida-2026" className="knowledge-link">Leggi la guida completa →</Link></div><div className="knowledge-grid">{[
-      {icon:BadgeEuro,value:"fino a 1.000 €",title:"Cuneo fiscale",text:"Fino a 20.000 € una quota esente del 7,1%, 5,3% o 4,8%; fra 20.000 e 32.000 € una detrazione di 1.000 €.",badge:"Novità 2026"},
+    <section id="guida" className="knowledge-section"><div className="shell"><div className="knowledge-heading"><div><p>Da sapere</p><h2>Guida al calcolo 2027</h2></div><Link href="/guida-2027" className="knowledge-link">Leggi la guida completa →</Link></div><div className="knowledge-grid">{[
+      {icon:BadgeEuro,value:"fino a 1.000 €",title:"Cuneo fiscale",text:"Fino a 20.000 € una quota esente del 7,1%, 5,3% o 4,8%; fra 20.000 e 32.000 € una detrazione di 1.000 €.",badge:"Novità 2027"},
       {icon:Utensils,value:"8 €",suffix:"/ giorno",title:"Buoni pasto",text:"Esenti fino a 8 € se elettronici e 4 € se cartacei; l’eccedenza è tassata."},
       {icon:Gift,value:"1.000–2.000 €",title:"Fringe benefit",text:"Esentasse fino a 1.000 € l’anno, 2.000 € con figli a carico (2024–2027)."},
       {icon:BriefcaseBusiness,value:"0% tasse",title:"Welfare aziendale",text:"Beni e servizi esenti, offerti a tutti i dipendenti o a intere categorie."},
@@ -64,8 +64,8 @@ export default function Home() {
             },
             {
               icon: Percent,
-              q: "Quali sono le aliquote IRPEF 2026?",
-              a: "Le aliquote IRPEF 2026 sono: 23% per redditi fino a €28.000, 33% da €28.001 a €50.000, 43% oltre €50.000. Si applicano a scaglioni: ogni porzione di reddito è tassata con la sua aliquota.",
+              q: "Quali sono le aliquote IRPEF 2027?",
+              a: "Le aliquote IRPEF 2027 sono: 23% per redditi fino a €28.000, 33% da €28.001 a €55.000, 43% oltre €55.000. Si applicano a scaglioni: ogni porzione di reddito è tassata con la sua aliquota.",
               highlight: "23% · 33% · 43%"
             },
             {
@@ -76,8 +76,8 @@ export default function Home() {
             },
             {
               icon: TrendingDown,
-              q: "Cos'è il cuneo fiscale 2026?",
-              a: "Il cuneo fiscale 2026 riduce le tasse per redditi fino a €32.000: quota esente del 7,1%-4,8% per redditi fino a €20.000, detrazione fissa di €1.000 per redditi €20.000-€32.000. Aumenta il netto in busta.",
+              q: "Cos'è il cuneo fiscale 2027?",
+              a: "Il cuneo fiscale 2027 riduce le tasse per redditi fino a €32.000: quota esente del 7,1%-4,8% per redditi fino a €20.000, detrazione fissa di €1.000 per redditi €20.000-€32.000. Aumenta il netto in busta.",
               highlight: "fino a €1.000"
             },
             {
@@ -89,7 +89,7 @@ export default function Home() {
             {
               icon: Landmark,
               q: "Quanto è la detrazione lavoro dipendente?",
-              a: "La detrazione 2026 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €55.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare.",
+              a: "La detrazione 2027 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €55.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare.",
               highlight: "fino a €1.955"
             }
           ].map((faq, i) => (
@@ -123,7 +123,7 @@ export default function Home() {
               <Calculator className="size-6" />
             </div>
             <div>
-              <span className="formula-badge">Formula 2026</span>
+              <span className="formula-badge">Formula 2027</span>
               <h2>Da lordo a netto</h2>
             </div>
           </div>

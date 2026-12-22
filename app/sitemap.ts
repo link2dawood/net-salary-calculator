@@ -23,9 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
-    // 2026 tax guide - high value educational content
+    // 2027 tax guide - high value educational content
     {
-      url: `${baseUrl}/guida-2026`,
+      url: `${baseUrl}/guida-2027`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,

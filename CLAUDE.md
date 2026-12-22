@@ -1,7 +1,7 @@
 # Netto — Project Memory
 
 ## Product
-- Italian gross-to-net salary calculator for employees, tax year 2026.
+- Italian gross-to-net salary calculator for employees, tax year 2027.
 - Primary audience: workers comparing offers or trying to understand a payslip.
 - Brand: `quantoprendonetto`; editorial financial design using ink navy, coral red, warm off-white, Fraunces headings and DM Sans UI text. The adaptive geometric wordmark is implemented in `components/brand-logo.tsx`; favicon is `app/icon.svg`.
 - Main benchmark: calcolastipendionetto.it. Our advantages are clarity, live feedback, explicit breakdowns, modern responsive UI, and less intrusive monetisation.
@@ -17,11 +17,11 @@
 - Shadcn/Base UI primitives live in `components/ui`.
 - Main interactive client component: `components/salary-calculator.tsx`.
 - Keep pages server-rendered; isolate stateful UI in client components.
-- Routes: `/`, `/calcolatore`, `/come-funziona`, `/guida-2026`, `/come-si-calcola`, `/privacy`.
+- Routes: `/`, `/calcolatore`, `/come-funziona`, `/guida-2027`, `/come-si-calcola`, `/privacy`.
 
 ## Tax model
 - INPS: standard 9.19%; apprentice 5.84%.
-- 2026 IRPEF brackets: 23% to €28k, 33% to €50k, 43% above.
+- 2027 IRPEF brackets: 23% to €28k, 33% to €55k, 43% above.
 - Includes employment, fiscal-wedge, spouse, child, and other-relative deductions.
 - Regional rates are currently effective estimates, not complete official bracket tables.
 - Municipal surcharge is not modelled because no municipality field exists.
@@ -43,7 +43,7 @@
 - Before handoff, run `npm run build` and `npm run lint` and note any unresolved limitation.
 
 ## Pending production work
-- Verify official 2026 regional tables and handle progressive regional brackets.
+- Verify official 2027 regional tables and handle progressive regional brackets.
 - Add municipality/addizionale comunale support.
 - Replace placeholder legal owner/contact details.
 - Add a compliant cookie-consent manager only when analytics/ads are introduced.

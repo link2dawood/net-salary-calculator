@@ -16,7 +16,7 @@ const values = [
 ];
 
 const features = [
-  ["IRPEF 2026", "Aliquote aggiornate al 23%, 33% e 43% sui tre scaglioni di reddito."],
+  ["IRPEF 2027", "Aliquote aggiornate al 23%, 33% e 43% sui tre scaglioni di reddito."],
   ["Contributi INPS", "Calcolo standard al 9,19% e agevolato al 5,84% per apprendisti."],
   ["Detrazioni", "Lavoro dipendente, cuneo fiscale, coniuge, figli e altri familiari."],
   ["21 Regioni", "Addizionali regionali per tutte le regioni italiane."],
@@ -81,7 +81,7 @@ export default function About() {
             <p>Scopri di più</p>
             <div>
               <Link href="/come-funziona">Come funziona</Link>
-              <Link href="/guida-2026">Guida 2026</Link>
+              <Link href="/guida-2027">Guida 2027</Link>
               <Link href="/privacy">Privacy policy</Link>
             </div>
           </div>

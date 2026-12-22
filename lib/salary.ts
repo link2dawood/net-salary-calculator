@@ -11,7 +11,7 @@ export type SalaryInputs = {
   includeBonus: boolean; welfare: number;
 };
 
-// Effective regional estimates. Replace with verified official 2026 bracket tables before production use.
+// Effective regional estimates. Replace with verified official 2027 bracket tables before production use.
 const regionalRates: Record<string, number> = {
   Abruzzo: .0173, Basilicata: .0173, "Bolzano (provincia autonoma)": .0123, Calabria: .0203,
   Campania: .0248, "Emilia Romagna": .0185, "Friuli Venezia Giulia": .0123, Lazio: .0245,
@@ -26,13 +26,13 @@ export function calculateSalary(s: SalaryInputs) {
   const inps = ral * inpsRate;
   const taxable = Math.max(0, ral - inps);
   const grossIrpef = taxable <= 28000 ? taxable * .23
-    : taxable <= 50000 ? 6440 + (taxable - 28000) * .33
-      : 13700 + (taxable - 50000) * .43;
+    : taxable <= 55000 ? 6440 + (taxable - 28000) * .33
+      : 15350 + (taxable - 55000) * .43;
 
   const dayFactor = s.permanent ? 1 : Math.max(1, Math.min(365, s.days)) / 365;
   let employment = taxable <= 15000 ? 1955
     : taxable <= 28000 ? 1910 + 1190 * (28000 - taxable) / 13000
-      : taxable <= 50000 ? 1910 * (50000 - taxable) / 22000 : 0;
+      : taxable <= 55000 ? 1910 * (55000 - taxable) / 27000 : 0;
   if (taxable > 25000 && taxable <= 35000) employment += 65;
   employment *= dayFactor;
 

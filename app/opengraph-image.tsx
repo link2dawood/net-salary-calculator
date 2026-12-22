@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "quantoprendonetto - Calcolatore stipendio netto 2026";
+export const alt = "quantoprendonetto - Calcolatore stipendio netto 2027";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -77,7 +77,7 @@ export default async function Image() {
             maxWidth: 800,
           }}
         >
-          Calcola lo stipendio netto con IRPEF 2026, contributi INPS, detrazioni e welfare.
+          Calcola lo stipendio netto con IRPEF 2027, contributi INPS, detrazioni e welfare.
         </div>
         <div
           style={{
@@ -97,7 +97,7 @@ export default async function Image() {
               fontWeight: 600,
             }}
           >
-            IRPEF 2026
+            IRPEF 2027
           </div>
           <div
             style={{
