@@ -8,7 +8,7 @@ export const regions = [
 export type SalaryInputs = {
   ral: number; region: string; months: number; apprentice: boolean; permanent: boolean;
   days: number; children: number; childShare: number; spouse: boolean; relatives: number;
-  includeBonus: boolean; welfare: number;
+  includeBonus: boolean; welfare: number; municipalRate?: number;
 };
 
 // Effective regional estimates. Replace with verified official 2027 bracket tables before production use.
@@ -48,14 +48,15 @@ export function calculateSalary(s: SalaryInputs) {
   const deductions = Math.max(0, employment + taxWedgeDeduction + spouse + children + relatives);
   const netIrpef = Math.max(0, grossIrpef - deductions);
   const regional = taxable * (regionalRates[s.region] ?? .0173);
+  const municipal = taxable * Math.min(0.008, Math.max(0, s.municipalRate ?? 0)); // Max 0.8%
   const bonus = !s.includeBonus || taxable > 28000 ? 0 : taxable <= 15000
     ? (grossIrpef > employment ? 1200 : 0)
     : Math.min(1200, Math.max(0, deductions - grossIrpef));
-  const annualNet = Math.max(0, ral - inps - netIrpef - regional + bonus + taxWedgeExempt + Math.max(0, s.welfare));
+  const annualNet = Math.max(0, ral - inps - netIrpef - regional - municipal + bonus + taxWedgeExempt + Math.max(0, s.welfare));
 
   return {
     ral, inps, taxable, grossIrpef, employment, taxWedgeDeduction, taxWedgeExempt,
-    spouse, children, relatives, deductions, netIrpef, regional, bonus, annualNet,
+    spouse, children, relatives, deductions, netIrpef, regional, municipal, bonus, annualNet,
     monthlyNet: annualNet / Math.max(1, s.months), inpsRate
   };
 }

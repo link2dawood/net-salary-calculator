@@ -34,14 +34,8 @@ export function WebApplicationSchema() {
     "dateModified": "2027-01-01",
     "inLanguage": "it",
     "isAccessibleForFree": true,
-    "browserRequirements": "Requires JavaScript",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1250",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    "browserRequirements": "Requires JavaScript"
+    // AggregateRating removed — no visible user reviews exist to substantiate it
   };
 
   return (
@@ -70,7 +64,7 @@ export function FAQSchema() {
         "name": "Quali sono le aliquote IRPEF 2027 in Italia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Le aliquote IRPEF 2027 in Italia sono tre scaglioni: 23% per redditi fino a €28.000, 33% per redditi da €28.001 a €55.000, e 43% per redditi oltre €55.000. Questo sistema a scaglioni significa che ogni porzione di reddito è tassata con l'aliquota corrispondente."
+          "text": "Normativa vigente: 23% fino a €28.000, 33% tra €28.000 e €50.000, 43% oltre. Proposta manovra 2027 (in discussione): 33% esteso fino a €55.000. Ogni porzione di reddito è tassata con l'aliquota del proprio scaglione."
         }
       },
       {
@@ -393,8 +387,8 @@ export function TaxFactsTable() {
           </tr>
           <tr>
             <td>IRPEF secondo scaglione</td>
-            <td>33% da €28.001 a €55.000</td>
-            <td>Aliquota 2027</td>
+            <td>33% da €28.001 a €50.000 (vigente) / €55.000 (proposta 2027)</td>
+            <td>Normativa vigente vs proposta manovra 2027</td>
           </tr>
           <tr>
             <td>IRPEF terzo scaglione</td>

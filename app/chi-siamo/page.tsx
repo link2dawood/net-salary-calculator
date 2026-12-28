@@ -1,18 +1,40 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BreadcrumbSchema } from "@/components/seo-schemas";
+import { BookOpen, Calendar, Eye, FileCheck, Lock, Mail } from "lucide-react";
 
 export const metadata = {
   title: "Chi siamo",
-  description: "quantoprendonetto è il calcolatore gratuito dello stipendio netto in Italia. Scopri la nostra missione e i valori che ci guidano.",
+  description: "Quanto Prendo Netto è un calcolatore gratuito e indipendente per capire lo stipendio netto dalla RAL, con fonti ufficiali e metodo trasparente.",
   alternates: { canonical: "/chi-siamo" },
+  openGraph: {
+    title: "Chi siamo | Quanto Prendo Netto",
+    description: "Quanto Prendo Netto è un calcolatore gratuito e indipendente per capire lo stipendio netto dalla RAL, con fonti ufficiali e metodo trasparente.",
+  },
 };
 
 const values = [
-  ["Chiarezza", "Trasformiamo calcoli fiscali complessi in risultati comprensibili a tutti."],
-  ["Privacy", "I tuoi dati restano nel tuo browser. Nessuna registrazione, nessun tracciamento."],
-  ["Velocità", "Risultati istantanei mentre digiti, senza attese o pagine da ricaricare."],
-  ["Gratuità", "Sempre gratuito, senza pubblicità invasive o funzioni premium nascoste."],
+  {
+    icon: FileCheck,
+    title: "Fonti ufficiali",
+    text: "Aliquote e regole verificate su Agenzia delle Entrate, INPS, Dipartimento delle Finanze e Gazzetta Ufficiale."
+  },
+  {
+    icon: Calendar,
+    title: "Anno dichiarato",
+    text: "Ogni calcolo indica l'anno fiscale di riferimento. Le proposte non ancora approvate non vengono presentate come legge."
+  },
+  {
+    icon: Eye,
+    title: "Trasparenza sui limiti",
+    text: "Dichiariamo cosa il calcolatore include e cosa esclude, per esempio l'addizionale comunale quando non è modellata."
+  },
+  {
+    icon: BookOpen,
+    title: "Aggiornamenti",
+    text: "I parametri sono rivisti a ogni legge di bilancio e quando regioni e comuni pubblicano nuove aliquote."
+  },
 ];
 
 const features = [
@@ -26,33 +48,86 @@ export default function About() {
   return (
     <>
       <PageHeader />
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://quantoprendonetto.it" },
+        { name: "Chi siamo", url: "https://quantoprendonetto.it/chi-siamo" }
+      ]} />
       <main className="standalone-page">
         <section className="shell">
           <div className="standalone-hero">
-            <p className="eyebrow">La nostra storia</p>
-            <h1>Rendiamo semplice capire il tuo stipendio.</h1>
-            <p>quantoprendonetto nasce da una frustrazione comune: capire quanto si guadagna davvero non dovrebbe richiedere una laurea in economia. Abbiamo creato uno strumento che trasforma la complessità fiscale italiana in chiarezza immediata.</p>
+            <p className="eyebrow">La nostra missione</p>
+            <h1>Rendiamo semplice capire il tuo stipendio</h1>
+            <p>
+              Quanto Prendo Netto nasce da una domanda che ogni lavoratore si fa
+              almeno una volta: <em>&laquo;Mi hanno offerto questa RAL: quanto prendo
+              davvero ogni mese?&raquo;</em>
+            </p>
+          </div>
+
+          <div className="about-section">
+            <div className="about-text">
+              <p>
+                Le risposte online sono spesso confuse, piene di pubblicità o basate
+                su regole fiscali vecchie. Abbiamo creato un calcolatore gratuito,
+                senza registrazione, che mostra non solo il risultato ma anche{" "}
+                <strong>come</strong> ci arriva: contributi INPS, IRPEF, detrazioni,
+                cuneo fiscale e addizionali locali, voce per voce.
+              </p>
+            </div>
           </div>
 
           <div className="about-section">
             <div className="about-section-header">
-              <p className="eyebrow">La nostra missione</p>
-              <h2>Democratizzare l&apos;informazione fiscale</h2>
+              <p className="eyebrow">Il nostro approccio</p>
+              <h2>Un progetto indipendente</h2>
             </div>
             <div className="about-text">
-              <p>Ogni lavoratore italiano merita di sapere esattamente quanto guadagna. Non solo il lordo scritto nel contratto, ma il netto reale che arriva sul conto ogni mese.</p>
-              <p>Abbiamo costruito quantoprendonetto per essere lo strumento che avremmo voluto avere: preciso, trasparente, immediato. Nessuna registrazione, nessun dato salvato, nessuna complicazione.</p>
+              <p>
+                Non siamo un CAF, uno studio di consulenza del lavoro né un ente pubblico:
+                siamo un progetto indipendente di informazione. I nostri calcoli sono stime
+                basate sulle regole in vigore e sulle ipotesi dichiarate nella pagina{" "}
+                <Link href="/metodologia-e-fonti">Metodologia e fonti</Link>.
+              </p>
             </div>
           </div>
 
-          <div className="topic-grid">
-            {values.map((v) => (
-              <article key={v[0]}>
-                <span>Valore</span>
-                <h2>{v[0]}</h2>
-                <p>{v[1]}</p>
-              </article>
-            ))}
+          <div className="about-section">
+            <div className="about-section-header">
+              <p className="eyebrow">I nostri principi</p>
+              <h2>Come lavoriamo</h2>
+            </div>
+            <div className="topic-grid">
+              {values.map((v) => (
+                <article key={v.title}>
+                  <span><v.icon className="size-5" /></span>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-secondary">
+              Data di ultimo aggiornamento parametri: 28 dicembre 2026.
+            </p>
+          </div>
+
+          <div className="about-section">
+            <div className="about-section-header">
+              <div className="flex items-center gap-3">
+                <Lock className="size-6 text-coral" />
+                <h2>Privacy e indipendenza</h2>
+              </div>
+            </div>
+            <div className="about-text">
+              <p>
+                Il calcolo avviene nel tuo browser: non chiediamo registrazione e non
+                salviamo i dati che inserisci nel calcolatore. Attualmente il sito{" "}
+                <strong>non utilizza Google Analytics né Google AdSense</strong>.
+                Se in futuro introdurremo strumenti di analisi o pubblicità, aggiorneremo
+                prima l&apos;<Link href="/privacy">informativa privacy</Link> e la{" "}
+                <Link href="/cookie-policy">cookie policy</Link> e chiederemo il consenso
+                dove richiesto.
+              </p>
+            </div>
           </div>
 
           <div className="worked-example" style={{ marginTop: "3rem" }}>
@@ -69,6 +144,23 @@ export default function About() {
             <Link href="/calcolatore">Prova il calcolatore</Link>
           </div>
 
+          <div className="about-section">
+            <div className="about-section-header">
+              <div className="flex items-center gap-3">
+                <Mail className="size-6 text-coral" />
+                <h2>Contatti e segnalazioni</h2>
+              </div>
+            </div>
+            <div className="about-text">
+              <p>
+                Hai trovato un errore, un&apos;aliquota non aggiornata o una spiegazione
+                poco chiara? Scrivici dalla pagina <Link href="/contatti">Contatti</Link> o
+                a <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>.
+                Le segnalazioni corrette ci aiutano a migliorare il calcolatore per tutti.
+              </p>
+            </div>
+          </div>
+
           <div className="guide-warning">
             <div>
               <p>Pronto a scoprire il tuo netto?</p>
@@ -80,7 +172,8 @@ export default function About() {
           <div className="related-links">
             <p>Scopri di più</p>
             <div>
-              <Link href="/come-funziona">Come funziona</Link>
+              <Link href="/metodologia-e-fonti">Metodologia e fonti</Link>
+              <Link href="/contatti">Contatti</Link>
               <Link href="/guida-2027">Guida 2027</Link>
               <Link href="/privacy">Privacy policy</Link>
             </div>

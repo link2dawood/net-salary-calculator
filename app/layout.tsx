@@ -8,8 +8,8 @@ const sans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: 
 const heading = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "quantoprendonetto | Calcolo stipendio netto 2027", template: "%s | quantoprendonetto" },
-  description: "Calcola gratis lo stipendio netto 2027 dalla RAL con INPS, IRPEF e detrazioni.",
+  title: { default: "Calcolo stipendio netto 2027 dalla RAL | Quanto Prendo Netto", template: "%s | Quanto Prendo Netto" },
+  description: "Calcola gratis lo stipendio netto mensile 2027 dalla RAL: IRPEF, INPS, detrazioni e cuneo fiscale. Inserisci RAL e regione e vedi il netto in un minuto.",
   applicationName: "quantoprendonetto",
   metadataBase: new URL("https://quantoprendonetto.it"),
   alternates: { canonical: "/" },
