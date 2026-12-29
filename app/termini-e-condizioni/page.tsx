@@ -5,12 +5,12 @@ import { BreadcrumbSchema } from "@/components/seo-schemas";
 import { AlertTriangle, FileText, Scale, Shield } from "lucide-react";
 
 export const metadata = {
-  title: "Termini di utilizzo e disclaimer",
-  description: "Termini d'uso del calcolatore di stipendio netto: stime indicative, limiti del calcolo e perché non sostituisce consulenza fiscale o del lavoro.",
-  alternates: { canonical: "/termini-di-utilizzo" },
+  title: "Termini e Condizioni",
+  description: "Termini e condizioni d'uso del calcolatore di stipendio netto: stime indicative, limiti del calcolo e perché non sostituisce consulenza fiscale o del lavoro.",
+  alternates: { canonical: "/termini-e-condizioni" },
   openGraph: {
-    title: "Termini di utilizzo e disclaimer | Quanto Prendo Netto",
-    description: "Termini d'uso del calcolatore di stipendio netto: stime indicative, limiti del calcolo e perché non sostituisce consulenza fiscale o del lavoro.",
+    title: "Termini e Condizioni | Quanto Prendo Netto",
+    description: "Termini e condizioni d'uso del calcolatore di stipendio netto: stime indicative, limiti del calcolo.",
   },
 };
 
@@ -44,7 +44,7 @@ export default function Termini() {
       <PageHeader />
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://quantoprendonetto.it" },
-        { name: "Termini di utilizzo", url: "https://quantoprendonetto.it/termini-di-utilizzo" }
+        { name: "Termini di utilizzo", url: "https://quantoprendonetto.it/termini-e-condizioni" }
       ]} />
       <main className="standalone-page">
         <section className="shell">
@@ -113,7 +113,7 @@ export default function Termini() {
             <p>Pagine correlate</p>
             <div>
               <Link href="/metodologia-e-fonti">Metodologia e fonti</Link>
-              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/privacy-policy">Privacy policy</Link>
               <Link href="/contatti">Contatti</Link>
             </div>
           </div>

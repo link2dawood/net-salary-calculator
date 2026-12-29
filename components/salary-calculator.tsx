@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useCallback, useEffect } from "react";
-import { AlertCircle, CheckCircle2, ChevronDown, Info, Sparkles, Share2, Check, Download } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Info, Sparkles, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -36,25 +36,6 @@ function parseUrlParams(): Partial<SalaryInputs> | null {
   };
 }
 
-function buildShareUrl(s: SalaryInputs): string {
-  const base = typeof window !== "undefined" ? window.location.origin + window.location.pathname : "";
-  const params = new URLSearchParams();
-  params.set("ral", String(s.ral));
-  if (s.region !== initial.region) params.set("region", s.region);
-  if (s.months !== initial.months) params.set("months", String(s.months));
-  if (s.apprentice) params.set("apprentice", "1");
-  if (!s.permanent) params.set("permanent", "0");
-  if (s.days !== 365) params.set("days", String(s.days));
-  if (s.children > 0) params.set("children", String(s.children));
-  if (s.childShare !== 1) params.set("childShare", String(s.childShare));
-  if (s.spouse) params.set("spouse", "1");
-  if (s.relatives > 0) params.set("relatives", String(s.relatives));
-  if (!s.includeBonus) params.set("bonus", "0");
-  if (s.welfare > 0) params.set("welfare", String(s.welfare));
-  if (s.municipalRate && s.municipalRate > 0) params.set("comunale", String(s.municipalRate));
-  return `${base}?${params.toString()}`;
-}
-
 function Toggle<T extends string | number | boolean>({ value, options, onChange, disabled = false }: {
   value: T; options: { label: string; value: T }[]; onChange: (v: T) => void; disabled?: boolean;
 }) {
@@ -73,7 +54,6 @@ function SelectField({ id, value, onChange, children }: React.PropsWithChildren<
 export function SalaryCalculator() {
   const [s, setS] = useState<SalaryInputs>(initial);
   const [view, setView] = useState<"composition" | "flow">("composition");
-  const [copied, setCopied] = useState(false);
   const set = <K extends keyof SalaryInputs>(key: K, value: SalaryInputs[K]) => setS((x) => ({ ...x, [key]: value }));
 
   // Read URL params after hydration to avoid mismatch
@@ -81,21 +61,6 @@ export function SalaryCalculator() {
     const fromUrl = parseUrlParams();
     if (fromUrl) setS({ ...initial, ...fromUrl });
   }, []);
-
-  // Share button handler
-  const handleShare = useCallback(async () => {
-    const url = buildShareUrl(s);
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      window.history.replaceState({}, "", url);
-    } catch {
-      window.history.replaceState({}, "", url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  }, [s]);
 
   // PDF export handler
   const handleExportPdf = useCallback(() => {
@@ -218,14 +183,9 @@ export function SalaryCalculator() {
         <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 text-sm"><div className="flex justify-between py-1 text-white/60"><span>IRPEF lorda</span><span>{euro(r.grossIrpef)}</span></div><div className="flex justify-between py-1 text-white/60"><span>Detrazioni totali</span><span>− {euro(r.deductions)}</span></div><div className="flex justify-between py-1 text-white/60"><span>Trattamento integrativo</span><span>+ {euro(r.bonus)}</span></div><div className="flex justify-between py-1 text-white/60"><span>Welfare</span><span>+ {euro(s.welfare)}</span></div></div>
         <p className="mt-4 flex gap-2 text-xs leading-relaxed text-white/45"><Info className="mt-0.5 size-4 shrink-0" /> IRPEF: 33% fino a 55.000 € (proposta manovra 2027, in attesa di approvazione definitiva). <a href="/metodologia-e-fonti" className="underline hover:text-white/60">Vedi metodologia</a>.</p>
         <p className="mt-2 flex gap-2 text-xs leading-relaxed text-white/45"><AlertCircle className="mt-0.5 size-4 shrink-0" /> Stima indicativa: CCNL, comune, altri redditi e detrazioni possono modificare il netto reale.</p>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <button onClick={handleShare} className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white">
-            {copied ? <><Check className="size-4" /> Copiato!</> : <><Share2 className="size-4" /> Condividi</>}
-          </button>
-          <button onClick={handleExportPdf} className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white">
-            <Download className="size-4" /> Esporta PDF
-          </button>
-        </div>
+        <button type="button" onClick={handleExportPdf} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white">
+          <Download className="size-4" /> Esporta PDF
+        </button>
       </div>
     </Card>
   </div>;

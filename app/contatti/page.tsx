@@ -43,8 +43,8 @@ export default function Contatti() {
                 </div>
                 <div>
                   <h2>Scrivici direttamente</h2>
-                  <a href="mailto:quantoprendonetti@gmail.com" className="contatti-email-link">
-                    quantoprendonetti@gmail.com
+                  <a href="mailto:hi@quantoprendonetto.it" className="contatti-email-link">
+                    hi@quantoprendonetto.it
                   </a>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function Contatti() {
             <div>
               <Link href="/domande-frequenti">Domande frequenti</Link>
               <Link href="/metodologia-e-fonti">Metodologia e fonti</Link>
-              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/privacy-policy">Privacy policy</Link>
             </div>
           </div>
         </section>

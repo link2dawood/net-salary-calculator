@@ -17,7 +17,7 @@
 - Shadcn/Base UI primitives live in `components/ui`.
 - Main interactive client component: `components/salary-calculator.tsx`.
 - Keep pages server-rendered; isolate stateful UI in client components.
-- Routes: `/`, `/calcolatore`, `/come-funziona`, `/guida-2027`, `/come-si-calcola`, `/chi-siamo`, `/privacy`, `/cookie-policy`, `/termini-di-utilizzo`, `/metodologia-e-fonti`, `/contatti`, `/domande-frequenti`, `/detrazioni-lavoro-dipendente`, `/esempi-ral`, `/addizionali-regionali`, `/tredicesima-netta`, `/calcolatore-inverso`, `/tfr-netto`, `/glossario`, `/come-leggere-busta-paga`, `/confronta-offerte`, `/flusso-di-cassa`, `/ccnl`.
+- Routes: `/`, `/calcolatore`, `/come-funziona`, `/guida-2027`, `/come-si-calcola`, `/chi-siamo`, `/privacy-policy`, `/cookie-policy`, `/termini-e-condizioni`, `/metodologia-e-fonti`, `/contatti`, `/domande-frequenti`, `/detrazioni-lavoro-dipendente`, `/esempi-ral`, `/addizionali-regionali`, `/tredicesima-netta`, `/calcolatore-inverso`, `/tfr-netto`, `/glossario`, `/come-leggere-busta-paga`, `/confronta-offerte`, `/flusso-di-cassa`, `/ccnl`.
 
 ## Tax model
 - INPS: standard 9.19%; apprentice 5.84%.
@@ -54,8 +54,8 @@
 ## Recently completed (Dec 2026)
 - Removed fake AggregateRating 4.8/5 from structured data (Google policy risk).
 - Created `/metodologia-e-fonti` with official sources, changelog, and vigente vs proposta labelling.
-- Created `/cookie-policy`, `/termini-di-utilizzo`, `/contatti` pages.
-- Updated `/privacy` and `/chi-siamo` with comprehensive content.
+- Created `/cookie-policy`, `/termini-e-condizioni`, `/contatti` pages.
+- Updated `/privacy-policy` and `/chi-siamo` with comprehensive content.
 - Created `/domande-frequenti` with 60+ categorised FAQs.
 - Updated sitemap with real lastModified dates (not crawl time).
 - Updated header nav (Calcolatore, Guida 2027, FAQ, Metodologia) and footer with all trust pages.

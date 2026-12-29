@@ -39,9 +39,9 @@ export function SiteFooter() {
           <div className="footer-links">
             <Link href="/chi-siamo">Chi siamo</Link>
             <Link href="/contatti">Contatti</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/cookie-policy">Cookie</Link>
-            <Link href="/termini-di-utilizzo">Termini</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/cookie-policy">Cookie Policy</Link>
+            <Link href="/termini-e-condizioni">Termini e Condizioni</Link>
           </div>
         </div>
       </div>

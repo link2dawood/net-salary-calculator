@@ -194,8 +194,8 @@ export default function Metodologia() {
                 un consulente del lavoro o un commercialista.
               </p>
               <p>
-                Vedi i <Link href="/termini-di-utilizzo">Termini e disclaimer</Link> completi.
-                Errori segnalati a <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a> vengono
+                Vedi i <Link href="/termini-e-condizioni">Termini e disclaimer</Link> completi.
+                Errori segnalati a <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a> vengono
                 verificati sulle fonti ufficiali e corretti con nota di aggiornamento.
               </p>
             </div>
@@ -214,7 +214,7 @@ export default function Metodologia() {
             <div>
               <Link href="/calcolatore">Calcolatore</Link>
               <Link href="/guida-2027">Guida 2027</Link>
-              <Link href="/termini-di-utilizzo">Termini di utilizzo</Link>
+              <Link href="/termini-e-condizioni">Termini di utilizzo</Link>
               <Link href="/contatti">Contatti</Link>
             </div>
           </div>

@@ -67,7 +67,7 @@ export function ContactForm() {
         <p>
           Ti risponderemo all&apos;indirizzo email indicato. Se non ricevi risposta
           entro qualche giorno, controlla la cartella spam o scrivici direttamente
-          a <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>.
+          a <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a>.
         </p>
       </div>
     );
@@ -158,7 +158,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
         />
         <label htmlFor="contact-privacy">
-          Ho letto l&apos;<Link href="/privacy">informativa privacy</Link> e
+          Ho letto l&apos;<Link href="/privacy-policy">informativa privacy</Link> e
           acconsento al trattamento dei dati inseriti per ricevere risposta
           alla mia richiesta. *
         </label>
@@ -169,7 +169,7 @@ export function ContactForm() {
           <AlertCircle className="size-5" />
           <span>
             Invio non riuscito. Riprova tra qualche minuto oppure scrivici a{" "}
-            <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>.
+            <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a>.
           </span>
         </div>
       )}

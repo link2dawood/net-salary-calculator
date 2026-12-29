@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Use actual content update dates, not current crawl time
   // Update these dates when page content actually changes
-  const contentUpdated = new Date("2026-12-28");
+  const contentUpdated = new Date("2026-12-29");
 
   return [
     // Homepage with calculator - highest priority
@@ -77,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Privacy policy
     {
-      url: `${baseUrl}/privacy`,
+      url: `${baseUrl}/privacy-policy`,
       lastModified: contentUpdated,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -91,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Terms of use
     {
-      url: `${baseUrl}/termini-di-utilizzo`,
+      url: `${baseUrl}/termini-e-condizioni`,
       lastModified: contentUpdated,
       changeFrequency: "yearly",
       priority: 0.3,

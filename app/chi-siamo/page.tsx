@@ -123,7 +123,7 @@ export default function About() {
                 salviamo i dati che inserisci nel calcolatore. Attualmente il sito{" "}
                 <strong>non utilizza Google Analytics né Google AdSense</strong>.
                 Se in futuro introdurremo strumenti di analisi o pubblicità, aggiorneremo
-                prima l&apos;<Link href="/privacy">informativa privacy</Link> e la{" "}
+                prima l&apos;<Link href="/privacy-policy">informativa privacy</Link> e la{" "}
                 <Link href="/cookie-policy">cookie policy</Link> e chiederemo il consenso
                 dove richiesto.
               </p>
@@ -155,7 +155,7 @@ export default function About() {
               <p>
                 Hai trovato un errore, un&apos;aliquota non aggiornata o una spiegazione
                 poco chiara? Scrivici dalla pagina <Link href="/contatti">Contatti</Link> o
-                a <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>.
+                a <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a>.
                 Le segnalazioni corrette ci aiutano a migliorare il calcolatore per tutti.
               </p>
             </div>
@@ -175,7 +175,7 @@ export default function About() {
               <Link href="/metodologia-e-fonti">Metodologia e fonti</Link>
               <Link href="/contatti">Contatti</Link>
               <Link href="/guida-2027">Guida 2027</Link>
-              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/privacy-policy">Privacy policy</Link>
             </div>
           </div>
         </section>

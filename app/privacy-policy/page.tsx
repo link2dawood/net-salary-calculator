@@ -5,11 +5,11 @@ import { BreadcrumbSchema } from "@/components/seo-schemas";
 import { Shield, Calculator, FileText, Mail, Users, AlertCircle, Server } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy policy",
+  title: "Privacy Policy",
   description: "Come Quanto Prendo Netto tratta i tuoi dati: calcolo nel browser, nessuna registrazione, nessun Analytics o AdSense attivi. Leggi diritti e contatti privacy.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy-policy" },
   openGraph: {
-    title: "Privacy policy | Quanto Prendo Netto",
+    title: "Privacy Policy | Quanto Prendo Netto",
     description: "Come Quanto Prendo Netto tratta i tuoi dati: calcolo nel browser, nessuna registrazione.",
   },
 };
@@ -18,7 +18,7 @@ const sections = [
   {
     icon: Mail,
     title: "1. Contatto privacy",
-    content: "Per qualsiasi domanda su questa informativa o sui tuoi dati personali puoi scrivere a quantoprendonetti@gmail.com."
+    content: "Per qualsiasi domanda su questa informativa o sui tuoi dati personali puoi scrivere a hi@quantoprendonetto.it."
   },
   {
     icon: Calculator,
@@ -44,7 +44,7 @@ const sections = [
   {
     icon: Users,
     title: "6. I tuoi diritti",
-    content: "Puoi esercitare i diritti previsti dagli articoli 15-22 GDPR: accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, scrivendo a quantoprendonetti@gmail.com. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali."
+    content: "Puoi esercitare i diritti previsti dagli articoli 15-22 GDPR: accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, scrivendo a hi@quantoprendonetto.it. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali."
   },
 ];
 
@@ -54,7 +54,7 @@ export default function Privacy() {
       <PageHeader />
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://quantoprendonetto.it" },
-        { name: "Privacy policy", url: "https://quantoprendonetto.it/privacy" }
+        { name: "Privacy policy", url: "https://quantoprendonetto.it/privacy-policy" }
       ]} />
       <main className="standalone-page">
         <section className="shell">
@@ -123,7 +123,7 @@ export default function Privacy() {
               <p>Hai domande sulla privacy?</p>
               <h2>Contattaci per qualsiasi chiarimento.</h2>
             </div>
-            <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>
+            <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a>
           </div>
 
           <div className="related-links">
@@ -131,7 +131,7 @@ export default function Privacy() {
             <div>
               <Link href="/cookie-policy">Cookie policy</Link>
               <Link href="/contatti">Contatti</Link>
-              <Link href="/termini-di-utilizzo">Termini di utilizzo</Link>
+              <Link href="/termini-e-condizioni">Termini di utilizzo</Link>
             </div>
           </div>
         </section>

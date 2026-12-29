@@ -200,7 +200,7 @@ export function OrganizationSchema() {
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer support",
-      "email": "quantoprendonetti@gmail.com",
+      "email": "hi@quantoprendonetto.it",
       "availableLanguage": "Italian"
     }
   };

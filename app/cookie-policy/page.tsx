@@ -5,11 +5,11 @@ import { BreadcrumbSchema } from "@/components/seo-schemas";
 import { Cookie, Shield, BarChart3, Settings, ExternalLink } from "lucide-react";
 
 export const metadata = {
-  title: "Cookie policy",
+  title: "Cookie Policy",
   description: "Informativa completa sull'uso dei cookie su Quanto Prendo Netto: tipologie, finalità, durata e come gestire le tue preferenze.",
   alternates: { canonical: "/cookie-policy" },
   openGraph: {
-    title: "Cookie policy | Quanto Prendo Netto",
+    title: "Cookie Policy | Quanto Prendo Netto",
     description: "Informativa completa sull'uso dei cookie su Quanto Prendo Netto: tipologie, finalità, durata e come gestire le tue preferenze.",
   },
 };
@@ -195,15 +195,15 @@ export default function CookiePolicy() {
               <p>Hai domande sui cookie?</p>
               <h2>Contattaci per qualsiasi chiarimento.</h2>
             </div>
-            <a href="mailto:quantoprendonetti@gmail.com">quantoprendonetti@gmail.com</a>
+            <a href="mailto:hi@quantoprendonetto.it">hi@quantoprendonetto.it</a>
           </div>
 
           <div className="related-links">
             <p>Pagine correlate</p>
             <div>
-              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/privacy-policy">Privacy policy</Link>
               <Link href="/contatti">Contatti</Link>
-              <Link href="/termini-di-utilizzo">Termini di utilizzo</Link>
+              <Link href="/termini-e-condizioni">Termini di utilizzo</Link>
             </div>
           </div>
         </section>
