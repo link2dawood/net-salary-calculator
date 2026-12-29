@@ -36,7 +36,7 @@ export function ContactForm() {
     const formData = new FormData(form);
 
     // Add Web3Forms access key
-    formData.append("access_key", "0a4e3d65-8bf8-4087-ad07-0758fab4acdb");
+    formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "");
     formData.append("from_name", "Quanto Prendo Netto");
 
     try {
