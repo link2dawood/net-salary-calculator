@@ -113,14 +113,14 @@ const glossaryTerms: GlossaryTerm[] = [
   },
   {
     term: "Cuneo Fiscale",
-    definition: "Differenza tra costo del lavoro per l'azienda e netto in busta paga. Dal 2024 è stata introdotta una riduzione per redditi fino a 35.000€.",
-    relatedPage: "/detrazioni-lavoro-dipendente",
-    relatedLabel: "Decontribuzione 2027",
+    definition: "Dal 2025: somma esente (7,1%-4,8%) per redditi fino a 20.000€, oppure detrazione aggiuntiva fino a 1.000€ per redditi 20.000-40.000€. Sostituisce la decontribuzione 2023-2024.",
+    relatedPage: "/guida-2027",
+    relatedLabel: "Guida cuneo 2027",
   },
   // D
   {
     term: "Decontribuzione",
-    definition: "Riduzione temporanea dei contributi a carico del lavoratore. Nel 2027: 7,19% fino a 25.000€, 6,19% fino a 35.000€ (anziché 9,19%).",
+    definition: "Riduzione temporanea dei contributi a carico del lavoratore applicata nel 2023-2024. Dal 2025 sostituita dal nuovo cuneo fiscale (somma esente + detrazione).",
   },
   {
     term: "Detrazione",
@@ -246,7 +246,7 @@ const glossaryTerms: GlossaryTerm[] = [
   },
   {
     term: "Premio di Produzione",
-    definition: "Compenso aggiuntivo legato ai risultati aziendali. Se rispetta certi requisiti può essere tassato al 10% anziché aliquota ordinaria.",
+    definition: "Compenso aggiuntivo legato ai risultati aziendali. Se rispetta certi requisiti può essere tassato all'1% fino a €5.000 (2026-2027) anziché aliquota ordinaria.",
   },
   // Q
   {

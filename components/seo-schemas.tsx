@@ -31,7 +31,7 @@ export function WebApplicationSchema() {
     ],
     "screenshot": "https://quantoprendonetto.it/og-image.png",
     "softwareVersion": "2027",
-    "dateModified": "2027-01-01",
+    "dateModified": "2026-12-29",
     "inLanguage": "it",
     "isAccessibleForFree": true,
     "browserRequirements": "Requires JavaScript"
@@ -96,7 +96,7 @@ export function FAQSchema() {
         "name": "Come funziona la detrazione per lavoro dipendente?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "La detrazione per lavoro dipendente 2027 riduce l'IRPEF dovuta in base al reddito: €1.955 per redditi fino a €15.000, importi decrescenti fino a €55.000, poi azzera. Per contratti a termine, la detrazione è proporzionata ai giorni lavorati. Questa detrazione è applicata automaticamente dal datore di lavoro."
+          "text": "La detrazione per lavoro dipendente 2027 riduce l'IRPEF dovuta in base al reddito: €1.955 per redditi fino a €15.000, importi decrescenti fino a €50.000, poi azzera. Per contratti a termine, la detrazione è proporzionata ai giorni lavorati. Questa detrazione è applicata automaticamente dal datore di lavoro."
         }
       },
       {
@@ -104,7 +104,7 @@ export function FAQSchema() {
         "name": "Quali sono i fringe benefit esenti nel 2027?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nel 2027 i fringe benefit sono esenti fino a €1.000 annui per tutti i lavoratori, e fino a €2.000 per chi ha figli a carico (misura confermata 2024-2027). Oltre la soglia, l'intero importo è tassato. I buoni pasto sono esenti fino a €8/giorno se elettronici, €4 se cartacei."
+          "text": "Nel 2027 i fringe benefit sono esenti fino a €1.000 annui per tutti i lavoratori, e fino a €2.000 per chi ha figli a carico (misura confermata 2024-2027). Oltre la soglia, l'intero importo è tassato. I buoni pasto sono esenti fino a €10/giorno se elettronici (dal 2026), €4 se cartacei."
         }
       },
       {
@@ -337,7 +337,7 @@ export function FinancialCalculatorSchema() {
       "name": "quantoprendonetto"
     },
     "datePublished": "2024-01-01",
-    "dateModified": "2027-01-01",
+    "dateModified": "2026-12-29",
     "inLanguage": "it",
     "potentialAction": {
       "@type": "UseAction",

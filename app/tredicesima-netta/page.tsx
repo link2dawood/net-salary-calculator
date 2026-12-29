@@ -48,9 +48,9 @@ export default function TredicesimaPage() {
             <p className="eyebrow">Mensilità aggiuntive</p>
             <h1>Calcolo tredicesima netta</h1>
             <p className="quick-answer">
-              La tredicesima netta è circa il <strong>75-80%</strong> del lordo mensile,
+              La tredicesima netta è circa il <strong>68-75%</strong> del lordo mensile,
               perché le detrazioni per lavoro dipendente non si applicano.
-              Con una RAL di 30.000 €, la tredicesima netta è circa 1.680 € invece dei ~1.823 €
+              Con una RAL di 30.000 €, la tredicesima netta è circa 1.578 € invece dei ~1.814 €
               di un mese ordinario.
             </p>
           </div>

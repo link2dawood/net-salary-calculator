@@ -1,0 +1,26 @@
+{
+  "brand": "QuantoPrendoNetto.it",
+  "positioning": "A clear, approachable Italian salary net calculator",
+  "palette": {
+    "Midnight Navy": "#080B2E",
+    "Coral": "#E64B5D",
+    "White": "#FFFFFF",
+    "Ink": "#151A38",
+    "Muted Slate": "#68718C",
+    "Pale Surface": "#F2F4FA",
+    "Soft Line": "#DCE2EF"
+  },
+  "typography": {
+    "primary": "Inter",
+    "fallback": "Arial, Helvetica, sans-serif",
+    "weights": "400, 500, 600, 700, 800"
+  },
+  "voice": [
+    "clear",
+    "reassuring",
+    "practical",
+    "transparent"
+  ],
+  "tagline_italian": "Il tuo stipendio, più chiaro.",
+  "tagline_english": "Your salary, made clearer."
+}

@@ -3,6 +3,7 @@
 import React, { useState, useCallback, useMemo } from "react";
 import { Calculator, Wallet } from "lucide-react";
 import Link from "next/link";
+import { pct } from "@/lib/salary";
 
 // TFR Formula: RAL / 13.5 per year of service
 // Rivalutazione: ISTAT index + 1.5% fixed (simplified as average ~3% per year)
@@ -31,42 +32,42 @@ function calculateTfr(inputs: TfrInputs): TfrResult {
   const totalMesi = anniServizio * 12 + mesiServizio;
   const totalAnni = totalMesi / 12;
 
-  // TFR accrued each year = RAL / 13.5
-  // For simplicity, we calculate based on current RAL (in reality it's based on each year's RAL)
-  const tfrPerAnno = ralAnnuo / 13.5;
+  // TFR quota = (RAL / 13.5) - 0.50% employee contribution (art. 2120 c.c.)
+  // The 0.50% goes to INPS pension fund guarantee
+  const tfrPerAnno = (ralAnnuo / 13.5) * 0.995; // -0.50%
   const tfrLordo = tfrPerAnno * totalAnni;
 
-  // Rivalutazione: average ~3% compounded annually (1.5% fixed + 75% of ISTAT)
-  // Using simplified formula for accumulated revaluation
+  // Rivalutazione: 1.5% fixed + 75% of ISTAT (simplified as ~3% average)
+  // Applied on prior-year fund, not current-year quota
   const tassoRivalutazione = 0.03;
-  let rivalutazione = 0;
+  let rivalutazioneLorda = 0;
+  let fundAtStartOfYear = 0;
 
-  // Calculate accumulated revaluation on TFR portions
+  // Calculate revaluation: applies on TFR accumulated up to previous year
   for (let anno = 0; anno < anniServizio; anno++) {
-    const annoTfr = tfrPerAnno; // TFR accrued that year
-    const anniRimanenti = anniServizio - anno - 1; // years remaining to compound
-    const fattoreRival = Math.pow(1 + tassoRivalutazione, anniRimanenti) - 1;
-    rivalutazione += annoTfr * fattoreRival;
+    // Revaluation applies to fund at start of year (not including this year's quota)
+    rivalutazioneLorda += fundAtStartOfYear * tassoRivalutazione;
+    // Add this year's quota to fund for next year's revaluation
+    fundAtStartOfYear += tfrPerAnno;
   }
 
-  // Note: No rivalutazione on current year's partial TFR
+  // 17% tax on revaluation (imposta sostitutiva, reduces the fund)
+  const impostaSuRivalutazione = rivalutazioneLorda * 0.17;
+  const rivalutazioneNetta = rivalutazioneLorda - impostaSuRivalutazione;
 
-  const tfrMaturato = tfrLordo + rivalutazione - anticipoRicevuto;
+  const tfrMaturato = tfrLordo + rivalutazioneNetta - anticipoRicevuto;
 
-  // Tassazione separata: aliquota media degli ultimi 5 anni
-  // Simplified: use average based on RAL converted to taxable income
-  // Formula: TFR tassabile / anni servizio * 12 = reddito di riferimento
-  // Then apply IRPEF brackets to find aliquota media
+  // Tassazione separata: applies ONLY to accruals (tfrLordo minus anticipi), NOT to rivalutazione
+  // Reference income = accrual base / years * 12
+  const tfrTassabile = Math.max(0, tfrLordo - anticipoRicevuto);
+  const redditoRiferimento = tfrTassabile / Math.max(totalAnni, 1) * 12;
 
-  const redditoRiferimento = tfrMaturato / Math.max(totalAnni, 1) * 12;
-
-  // Calculate average tax rate (tassazione separata uses simpler formula)
+  // Calculate average tax rate using IRPEF brackets
   let aliquotaMedia: number;
 
   if (redditoRiferimento <= 15000) {
     aliquotaMedia = 0.23;
   } else if (redditoRiferimento <= 28000) {
-    // Weighted average
     aliquotaMedia = (15000 * 0.23 + (redditoRiferimento - 15000) * 0.25) / redditoRiferimento;
   } else if (redditoRiferimento <= 55000) {
     aliquotaMedia = (15000 * 0.23 + 13000 * 0.25 + (redditoRiferimento - 28000) * 0.33) / redditoRiferimento;
@@ -74,19 +75,13 @@ function calculateTfr(inputs: TfrInputs): TfrResult {
     aliquotaMedia = (15000 * 0.23 + 13000 * 0.25 + 27000 * 0.33 + (redditoRiferimento - 55000) * 0.43) / redditoRiferimento;
   }
 
-  // The taxation applies on (TFR - 0.50% per year after 2000)
-  // Simplified: apply directly to maturato
-  const impostaLorda = tfrMaturato * aliquotaMedia;
-
-  // Imposta sostitutiva sulla rivalutazione (17%)
-  const impostaSostituiva = rivalutazione * 0.17;
-
-  const impostaTotale = impostaLorda + impostaSostituiva;
-  const tfrNetto = tfrMaturato - impostaTotale;
+  // Separate tax applies only to TFR accruals, not revaluation
+  const impostaSeparata = tfrTassabile * aliquotaMedia;
+  const tfrNetto = tfrMaturato - impostaSeparata;
 
   return {
     tfrLordo,
-    rivalutazione,
+    rivalutazione: rivalutazioneNetta, // Net after 17% tax
     tfrMaturato,
     impostaMedia: aliquotaMedia * 100,
     tfrNetto: Math.max(0, tfrNetto),
@@ -220,22 +215,21 @@ export function TfrCalculator() {
         </div>
 
         <div className="tfr-result-taxes">
-          <h4>Tassazione separata</h4>
+          <h4>Tassazione</h4>
 
           <div className="tfr-breakdown-row">
-            <span>Aliquota media applicata</span>
-            <strong>{result.impostaMedia.toFixed(1)}%</strong>
+            <span>Aliquota media (tassazione separata)</span>
+            <strong>{pct(result.impostaMedia)}</strong>
           </div>
 
           <div className="tfr-breakdown-row">
-            <span>Imposta sul TFR</span>
-            <strong>-{formatCurrency(result.tfrMaturato * (result.impostaMedia / 100))}</strong>
+            <span>Imposta separata su accantonamenti</span>
+            <strong>-{formatCurrency((result.tfrLordo - inputs.anticipoRicevuto) * (result.impostaMedia / 100))}</strong>
           </div>
 
-          <div className="tfr-breakdown-row">
-            <span>Imposta rivalutazione (17%)</span>
-            <strong>-{formatCurrency(result.rivalutazione * 0.17)}</strong>
-          </div>
+          <p className="tfr-input-hint">
+            La rivalutazione è già al netto del 17% di imposta sostitutiva.
+          </p>
         </div>
 
         <div className="tfr-result-annual">

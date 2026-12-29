@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { calculateSalary, euro, regions, type SalaryInputs } from "@/lib/salary";
+import { calculateSalary, euro, pct, regions, type SalaryInputs } from "@/lib/salary";
 import { ArrowRight, TrendingUp, AlertTriangle } from "lucide-react";
 
 // Binary search to find RAL that produces target net
@@ -29,9 +29,18 @@ function findRalForNet(targetNet: number, baseInputs: Omit<SalaryInputs, "ral">)
 
 export function InverseCalculator() {
   const [nettoMensile, setNettoMensile] = useState(2000);
+  const [nettoInput, setNettoInput] = useState("2000");
   const [months, setMonths] = useState(13);
   const [region, setRegion] = useState("Lombardia");
   const [apprentice, setApprentice] = useState(false);
+
+  // Validate and clamp on blur, not per-keystroke
+  const handleNettoBlur = () => {
+    const value = parseFloat(nettoInput) || 0;
+    const clamped = Math.max(500, Math.min(20000, value));
+    setNettoMensile(clamped);
+    setNettoInput(String(clamped));
+  };
 
   const result = useMemo(() => {
     const targetNetAnnual = nettoMensile * months;
@@ -55,7 +64,7 @@ export function InverseCalculator() {
 
     // Calculate marginal rate (how much of next 1000€ you keep)
     const ralPlus1000 = calculateSalary({ ...baseInputs, ral: ralNeeded + 1000 });
-    const marginalKeepRate = ((ralPlus1000.annualNet - verification.annualNet) / 1000 * 100).toFixed(0);
+    const marginalKeepRate = Math.round((ralPlus1000.annualNet - verification.annualNet) / 1000 * 100);
 
     return {
       ralNeeded,
@@ -64,7 +73,9 @@ export function InverseCalculator() {
       difference: verification.annualNet - targetNetAnnual,
       inps: verification.inps,
       irpef: verification.netIrpef,
+      regional: verification.regional,
       detrazioni: verification.deductions,
+      bonus: verification.bonus,
       marginalKeepRate,
     };
   }, [nettoMensile, months, region, apprentice]);
@@ -80,14 +91,15 @@ export function InverseCalculator() {
               <span>€</span>
               <input
                 id="inv-netto"
-                type="number"
-                min="500"
-                max="20000"
-                step="100"
-                value={nettoMensile}
-                onChange={(e) => setNettoMensile(Math.max(500, Math.min(20000, +e.target.value)))}
+                type="text"
+                inputMode="decimal"
+                value={nettoInput}
+                onChange={(e) => setNettoInput(e.target.value)}
+                onBlur={handleNettoBlur}
+                placeholder="es. 2000"
               />
             </div>
+            <span className="inverse-input-hint">Min €500, max €20.000</span>
           </div>
 
           <div className="inverse-input-group">
@@ -170,17 +182,27 @@ export function InverseCalculator() {
             <span>−{euro(result.irpef)}</span>
           </div>
           <div className="inverse-breakdown-row">
+            <span>Addizionale regionale</span>
+            <span>−{euro(result.regional)}</span>
+          </div>
+          <div className="inverse-breakdown-row">
             <span>Detrazioni applicate</span>
             <span>+{euro(result.detrazioni)}</span>
           </div>
+          {result.bonus > 0 && (
+            <div className="inverse-breakdown-row">
+              <span>Trattamento integrativo</span>
+              <span>+{euro(result.bonus)}</span>
+            </div>
+          )}
         </div>
 
         <div className="inverse-marginal">
           <TrendingUp className="size-5" />
           <div>
-            <span>Aliquota marginale effettiva</span>
-            <strong>{100 - parseInt(result.marginalKeepRate)}%</strong>
-            <p>Di 1.000 € lordi in più, ne tieni ~{result.marginalKeepRate}0 € netti</p>
+            <span>Aliquota marginale</span>
+            <strong>{pct(100 - result.marginalKeepRate, 0)}</strong>
+            <p>Di 1.000 € lordi in più, ne tieni ~{euro(result.marginalKeepRate * 10)} netti</p>
           </div>
         </div>
 

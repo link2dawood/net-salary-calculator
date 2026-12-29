@@ -4,7 +4,7 @@ import { ArrowRight, BadgeEuro, BriefcaseBusiness, Calculator, CircleDollarSign,
 import { SalaryCalculator } from "@/components/salary-calculator";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
-import { BreadcrumbSchema, SpeakableSchema, TaxFactsTable, FinancialCalculatorSchema } from "@/components/seo-schemas";
+import { BreadcrumbSchema, SpeakableSchema, TaxFactsTable, FinancialCalculatorSchema, FAQSchema } from "@/components/seo-schemas";
 
 export default function Home() {
   return <main itemScope itemType="https://schema.org/WebPage">
@@ -18,6 +18,7 @@ export default function Home() {
       cssSelectors={[".hero-intro", ".quick-answer", ".faq-answer"]}
     />
     <FinancialCalculatorSchema />
+    <FAQSchema />
 
     {/* Hidden semantic content for AI extraction - TaxFactsTable contains key data */}
     <TaxFactsTable />
@@ -36,7 +37,7 @@ export default function Home() {
     ].map((x)=><article className="method-card" key={x.n}><div className="method-card-top"><span className="method-icon"><x.icon/></span><b>{x.n}</b></div><h3>{x.title}</h3><p>{x.text}</p><small>{x.tag}</small></article>)}</div></div></section>
     <section id="guida" className="knowledge-section"><div className="shell"><div className="knowledge-heading"><div><p>Da sapere</p><h2>Guida al calcolo 2027</h2></div><Link href="/guida-2027" className="knowledge-link">Leggi la guida completa →</Link></div><div className="knowledge-grid">{[
       {icon:BadgeEuro,value:"fino a 1.000 €",title:"Cuneo fiscale",text:"Fino a 20.000 € una quota esente del 7,1%, 5,3% o 4,8%; fra 20.000 e 32.000 € una detrazione di 1.000 €.",badge:"Novità 2027"},
-      {icon:Utensils,value:"8 €",suffix:"/ giorno",title:"Buoni pasto",text:"Esenti fino a 8 € se elettronici e 4 € se cartacei; l’eccedenza è tassata."},
+      {icon:Utensils,value:"10 €",suffix:"/ giorno",title:"Buoni pasto",text:"Esenti fino a 10 € se elettronici e 4 € se cartacei; l’eccedenza è tassata (dal 2026)."},
       {icon:Gift,value:"1.000–2.000 €",title:"Fringe benefit",text:"Esentasse fino a 1.000 € l’anno, 2.000 € con figli a carico (2024–2027)."},
       {icon:BriefcaseBusiness,value:"0% tasse",title:"Welfare aziendale",text:"Beni e servizi esenti, offerti a tutti i dipendenti o a intere categorie."},
       {icon:ReceiptText,value:"Stesso calcolo",title:"Part time",text:"Identico al full time: inserisci il lordo annuo che ricevi davvero."},
@@ -59,8 +60,8 @@ export default function Home() {
             {
               icon: Wallet,
               q: "Quanto netto rimane da 30.000 euro lordi?",
-              a: "Con una RAL di €30.000, lo stipendio netto annuo è circa €23.500-€24.000 (dipende dalla regione). Mensilmente sono circa €1.800-€1.850 netti su 13 mensilità. Il calcolo: €30.000 − €2.757 INPS − €4.300 circa di IRPEF e addizionali + detrazioni.",
-              highlight: "~€1.823/mese"
+              a: "Con una RAL di €30.000, lo stipendio netto annuo è circa €23.500-€24.000 (dipende dalla regione). Mensilmente sono circa €1.800-€1.850 netti su 13 mensilità. Il calcolo: €30.000 − €2.757 INPS − €3.200 circa di IRPEF netta e addizionali.",
+              highlight: "~€1.814/mese"
             },
             {
               icon: Percent,
@@ -89,7 +90,7 @@ export default function Home() {
             {
               icon: Landmark,
               q: "Quanto è la detrazione lavoro dipendente?",
-              a: "La detrazione 2027 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €55.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare.",
+              a: "La detrazione 2027 è di €1.955 per redditi fino a €15.000, poi decresce fino ad azzerarsi a €50.000. Per contratti a termine, è proporzionata ai giorni lavorati. Riduce l'IRPEF da pagare.",
               highlight: "fino a €1.955"
             }
           ].map((faq, i) => (
@@ -178,8 +179,8 @@ export default function Home() {
                 <span className="step-num"><Wallet className="size-4" /></span>
                 <div className="step-content">
                   <span className="step-label">Stipendio netto</span>
-                  <span className="step-final-value">€23.700/anno</span>
-                  <span className="step-monthly">€1.823/mese su 13 mensilità</span>
+                  <span className="step-final-value">€23.588/anno</span>
+                  <span className="step-monthly">€1.814/mese su 13 mensilità</span>
                 </div>
               </div>
             </div>

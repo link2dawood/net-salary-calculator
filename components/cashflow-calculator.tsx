@@ -47,27 +47,30 @@ export function CashflowCalculator() {
       welfare: 0,
     });
 
-    const monthlyNet = salaryResult.monthlyNet;
     const annualNet = salaryResult.annualNet;
 
-    // Tredicesima is roughly the monthly gross / months, then taxed (no trattamento integrativo)
-    const monthlyGross = inputs.ral / inputs.mensilita;
-    const tredicesimaNetta = monthlyGross * (1 - 0.0919) * (1 - 0.27); // Simplified ~27% effective tax
+    // Each mensilità payment is annualNet / mensilità
+    // The monthly "stipendio" shown is the same as main calculator's monthlyNet
+    const monthlyNet = salaryResult.monthlyNet; // = annualNet / mensilità
 
-    // Build monthly cashflow
+    // For 13/14 mensilità, the extra payments are equal to monthly net (not separately taxed)
+    // This ensures the year sums to exactly annualNet
+    const extraPayment = monthlyNet; // tredicesima = annualNet / mensilità
+
+    // Build monthly cashflow - shows when payments arrive
     const months = MONTHS.map((name, index) => {
       let amount = monthlyNet;
       const extras: string[] = [];
 
-      // December: add tredicesima
+      // December: add tredicesima (13th payment)
       if (index === 11 && inputs.mensilita >= 13) {
-        amount += tredicesimaNetta;
+        amount += extraPayment;
         extras.push("+ Tredicesima");
       }
 
-      // June/July: add quattordicesima (varies by CCNL, we use July)
+      // July: add quattordicesima (14th payment, CCNL-dependent)
       if (index === 6 && inputs.mensilita === 14) {
-        amount += tredicesimaNetta;
+        amount += extraPayment;
         extras.push("+ Quattordicesima");
       }
 
@@ -79,6 +82,7 @@ export function CashflowCalculator() {
       };
     });
 
+    // This should now equal annualNet exactly
     const totalYear = months.reduce((sum, m) => sum + m.amount, 0);
     const maxMonth = Math.max(...months.map(m => m.amount));
     const minMonth = Math.min(...months.map(m => m.amount));
@@ -86,7 +90,7 @@ export function CashflowCalculator() {
     return {
       months,
       monthlyNet,
-      tredicesimaNetta,
+      tredicesimaNetta: extraPayment, // Now consistent with main calculator
       totalYear,
       maxMonth,
       minMonth,

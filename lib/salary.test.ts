@@ -42,10 +42,10 @@ describe("calculateSalary", () => {
 
     it("should apply 43% rate for income above €55,000", () => {
       const result = calculateSalary({ ...baseInput, ral: 70000 });
-      // RAL 70000 - INPS (9.19%) = 70000 - 6433 = 63567 taxable
-      // IRPEF: 28000*0.23 + 27000*0.33 + (63567-55000)*0.43
-      // = 6440 + 8910 + 3683.81 = 19033.81
-      expect(result.grossIrpef).toBeCloseTo(19033.81, 0);
+      // RAL 70000 - INPS (9.19% to €56,224 + 10.19% above) = 70000 - 6570 = 63430 taxable
+      // IRPEF: 28000*0.23 + 27000*0.33 + (63430-55000)*0.43
+      // = 6440 + 8910 + 3624.90 = 18974.90
+      expect(result.grossIrpef).toBeCloseTo(18975, 0);
     });
 
     it("should handle exactly €28,000 taxable (first bracket boundary)", () => {
@@ -56,11 +56,13 @@ describe("calculateSalary", () => {
     });
 
     it("should handle exactly €55,000 taxable (second bracket boundary)", () => {
-      // 55000 = RAL * 0.9081 => RAL = 60565
+      // With +1% INPS above €56,224, need higher RAL to get €55,000 taxable
+      // For RAL around €60,565: INPS = 56224*0.0919 + 4341*0.1019 = 5167 + 442 = 5609
+      // taxable = 60565 - 5609 = 54956 (just under third bracket)
       const result = calculateSalary({ ...baseInput, ral: 60565 });
-      expect(result.taxable).toBeCloseTo(54999, 0); // Just under third bracket
-      // IRPEF should be: 6440 + 26999*0.33 ≈ 15349
-      expect(result.grossIrpef).toBeCloseTo(15350, 0);
+      expect(result.taxable).toBeCloseTo(54956, 0); // Just under third bracket
+      // IRPEF should be: 6440 + 26956*0.33 ≈ 15335
+      expect(result.grossIrpef).toBeCloseTo(15335, 0);
     });
   });
 

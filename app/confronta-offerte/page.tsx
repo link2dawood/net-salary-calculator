@@ -84,8 +84,8 @@ export default function ConfrontaOffertePage() {
             <div className="confronta-factor">
               <h3>Buoni Pasto</h3>
               <p>
-                Fino a €8/giorno elettronici o €4 cartacei sono esenti da tasse.
-                Con 220 giorni lavorativi valgono fino a <strong>€1.760/anno</strong> netti.
+                Fino a €10/giorno elettronici (dal 2026) o €4 cartacei sono esenti da tasse.
+                Con 220 giorni lavorativi valgono fino a <strong>€2.200/anno</strong> netti.
               </p>
             </div>
             <div className="confronta-factor">
@@ -98,8 +98,8 @@ export default function ConfrontaOffertePage() {
             <div className="confronta-factor">
               <h3>Bonus e Premi</h3>
               <p>
-                I premi di produzione possono essere tassati al 10% (anziché aliquota marginale)
-                se legati a obiettivi aziendali.
+                I premi di risultato possono essere tassati all&apos;1% fino a €5.000 (2026-2027),
+                se legati a obiettivi aziendali misurabili.
               </p>
             </div>
             <div className="confronta-factor">

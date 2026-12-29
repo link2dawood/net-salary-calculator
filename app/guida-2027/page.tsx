@@ -15,7 +15,7 @@ export const metadata = {
 const topics=[
  ["IRPEF","23% · 33% · 43%","Tre scaglioni: fino a 28.000 €, da 28.000 a 55.000 €, e oltre 55.000 €."],
  ["Cuneo fiscale","fino a 1.000 €","Una somma esente sotto 20.000 €; una detrazione aggiuntiva fra 20.000 e 40.000 €."],
- ["Buoni pasto","8 € al giorno","Soglia esente per i buoni elettronici; per quelli cartacei il limite è 4 €."],
+ ["Buoni pasto","10 € al giorno","Soglia esente per i buoni elettronici dal 2026; per quelli cartacei il limite è 4 €."],
  ["Fringe benefit","1.000–2.000 €","La soglia più alta riguarda i lavoratori con figli fiscalmente a carico."],
  ["Apprendistato","5,84% INPS","Contribuzione agevolata a carico del lavoratore rispetto all’aliquota ordinaria."],
  ["Famiglia","Detrazioni mirate","Coniuge, figli tra 21 e 30 anni e altri familiari possono ridurre l’imposta."],

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+<rect width="640" height="160" rx="20" fill="#080B2E"/>
+<g transform="translate(5 0) scale(.82)">
+<title>Quanto Prendo Netto brand mark</title>
+<g>
+  <rect x="31" y="18" width="86" height="112" rx="13" fill="#FFFFFF"/>
+  <path d="M91 18v17a10 10 0 0 0 10 10h16" fill="none" stroke="#DCE2EF" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="44" y="34" width="45" height="6" rx="3" fill="#68718C" opacity=".55"/>
+  <rect x="44" y="47" width="32" height="5" rx="2.5" fill="#DCE2EF"/>
+  <text x="73" y="99" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#080B2E">€</text>
+  <rect x="67" y="76" width="83" height="91" rx="15" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+  <rect x="78" y="87" width="61" height="17" rx="5" fill="#080B2E"/>
+  <g fill="#DCE2EF">
+    <rect x="79" y="113" width="14" height="12" rx="4"/><rect x="101" y="113" width="14" height="12" rx="4"/><rect x="123" y="113" width="14" height="12" rx="4"/>
+    <rect x="79" y="132" width="14" height="12" rx="4"/><rect x="101" y="132" width="14" height="12" rx="4"/>
+  </g>
+  <rect x="123" y="132" width="14" height="24" rx="4" fill="#E64B5D"/>
+</g></g>
+<text x="165" y="93" font-family="Inter, Arial, Helvetica, sans-serif" font-size="46" font-weight="750" letter-spacing="-2" fill="#FFFFFF">QuantoPrendo</text>
+<text x="486" y="93" font-family="Inter, Arial, Helvetica, sans-serif" font-size="46" font-weight="750" letter-spacing="-2" fill="#E64B5D">Netto</text>
+</svg>

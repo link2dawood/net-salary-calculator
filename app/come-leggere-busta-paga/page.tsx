@@ -189,7 +189,7 @@ export default function ComeLeggereBustaPagaPage() {
               <h4>Premi</h4>
               <p>
                 Premio di produzione, bonus, una tantum. I premi di risultato
-                possono avere tassazione agevolata (10%).
+                possono avere tassazione agevolata (1% fino a €5.000 nel 2026-2027, se rispettano i requisiti).
               </p>
             </div>
           </div>
@@ -211,11 +211,11 @@ export default function ComeLeggereBustaPagaPage() {
             <div className="busta-voice highlight">
               <h4>Contributi INPS (Quota Lavoratore)</h4>
               <p>
-                Normalmente <strong>9,19%</strong> del lordo. Nel 2027 con la decontribuzione:
-                7,19% fino a €25.000 o 6,19% fino a €35.000 di RAL.
+                Aliquota standard <strong>9,19%</strong> del lordo (5,84% per apprendisti).
+                Dal 2025 il cuneo fiscale non riduce l&apos;INPS ma aggiunge una somma esente o detrazione.
               </p>
-              <Link href="/detrazioni-lavoro-dipendente" className="busta-voice-link">
-                Decontribuzione 2027 <ArrowRight className="w-3 h-3" />
+              <Link href="/guida-2027" className="busta-voice-link">
+                Cuneo fiscale 2027 <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
             <div className="busta-voice highlight">
@@ -360,7 +360,7 @@ export default function ComeLeggereBustaPagaPage() {
               <CheckCircle className="w-5 h-5" />
               <div>
                 <h4>Aliquota INPS</h4>
-                <p>Deve essere 9,19% (o ridotta se hai diritto alla decontribuzione)</p>
+                <p>Deve essere 9,19% (5,84% per apprendisti)</p>
               </div>
             </div>
             <div className="busta-check-item">

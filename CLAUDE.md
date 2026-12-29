@@ -20,14 +20,16 @@
 - Routes: `/`, `/calcolatore`, `/come-funziona`, `/guida-2027`, `/come-si-calcola`, `/chi-siamo`, `/privacy-policy`, `/cookie-policy`, `/termini-e-condizioni`, `/metodologia-e-fonti`, `/contatti`, `/domande-frequenti`, `/detrazioni-lavoro-dipendente`, `/esempi-ral`, `/addizionali-regionali`, `/tredicesima-netta`, `/calcolatore-inverso`, `/tfr-netto`, `/glossario`, `/come-leggere-busta-paga`, `/confronta-offerte`, `/flusso-di-cassa`, `/ccnl`.
 
 ## Tax model
-- INPS: standard 9.19%; apprentice 5.84%.
+- INPS: standard 9.19%; apprentice 5.84%. +1% above prima fascia (€56,224 in 2026; 2027 value to verify) is now implemented.
 - **Normativa vigente:** 23% to €28k, 33% to €50k, 43% above (L. 199/2025).
-- **Proposta manovra 2027:** 33% extended to €55k (approved by Camera 22 Dec 2026, awaiting Senate).
-- Calculator currently uses €55k scenario with clear labelling in UI and metodologia page.
-- Once published in Gazzetta Ufficiale, remove "proposta" label; if not approved, revert to €50k.
+- **Legge di Bilancio 2027:** 33% extended to €55k — approved by Senate 29 Dec 2026, awaiting Gazzetta Ufficiale publication.
+- Calculator uses €55k IRPEF scenario with labelling in UI and metodologia page.
+- Once published in Gazzetta Ufficiale, update labels with law number/date; if not approved, revert to €50k.
+- Employment deduction (_detrazione lavoro dipendente_) correctly tapers to €50k (fixed 29 Dec 2026).
 - Includes employment, fiscal-wedge, spouse, child, and other-relative deductions.
+- Fringe benefit cliff (€1k/€2k with children threshold) now implemented — amounts above threshold become fully taxable.
 - Regional rates are currently effective estimates, not complete official bracket tables.
-- Municipal surcharge is not modelled because no municipality field exists.
+- Municipal surcharge uses flat user-entered rate (0–0.8%); no bracket/exemption logic.
 - Every material tax constant must be verified against Agenzia delle Entrate/INPS before production launch.
 - Put future yearly constants/configuration in the tax module, not UI components.
 
@@ -45,11 +47,44 @@
 - Record durable decisions here; do not add transient debugging notes or task logs.
 - Before handoff, run `npm run build` and `npm run lint` and note any unresolved limitation.
 
-## Pending production work
-- Verify official 2027 regional tables and handle progressive regional brackets.
-- Replace placeholder contact email in Privacy, Contatti, and Termini pages.
-- Add a compliant cookie-consent manager only when analytics/ads are introduced.
-- When 2027 manovra is published in Gazzetta Ufficiale: update calculator to use €55k or €50k accordingly and remove "proposta" labels.
+## Pending production work (from QA audit 29 Dec 2026)
+
+### P0 — Critical
+- Fix intermittent 500/Cloudflare 1102 errors on first load; add uptime/5xx alerting.
+
+### P1 — High priority
+- ~~**Fix deduction taper** to €50k~~ ✓ Fixed 29 Dec 2026 in `lib/salary.ts` and all text references.
+- ~~**Fix Italian number parsing**~~ ✓ Added `parseItalianNumber()` in `lib/salary.ts`. Accepts Italian formats, rejects negatives with error, clamps extreme values.
+- ~~**Implement fringe benefit cliff**~~ ✓ Above €1k (€2k with children) entire amount becomes taxable. UI shows warning.
+- ~~**Fix TFR calculator**~~ ✓ Fixed quota formula (`RAL/13.5 × 0.995`), fixed separate-tax base (excludes revaluation).
+- ~~**Fix cash-flow tool**~~ ✓ Annual total now equals main calculator's annualNet.
+- ~~**Fix reverse calculator**~~ ✓ Validate on blur instead of per-keystroke. Added regional surcharge + bonus to breakdown.
+- ~~**Fix comparison tool**~~ ✓ Proper tie handling; bonus now taxed (~50%); smart working shown separately from cash value.
+- Add `www` DNS record + redirect (currently NXDOMAIN).
+- ~~Replace email~~ ✓ Already `hi@quantoprendonetto.it` in all pages.
+- ~~Fix cookie policy contradiction~~ ✓ Removed GA (not configured), removed fake consent button, updated policy to list only Cloudflare technical cookies.
+- ~~Add /privacy redirect~~ ✓ Added /privacy → /privacy-policy and other policy aliases in next.config.ts.
+
+### P2 — Medium priority
+- Implement official regional brackets/exemptions (currently flat rates).
+- ~~Implement +1% INPS above prima fascia~~ ✓ Applied above €56,224 (2026 threshold).
+- ~~Pro-rate cuneo for part-year contracts~~ ✓ taxWedgeDeduction and taxWedgeExempt now multiplied by dayFactor.
+- ~~Add somma aggiuntiva line to breakdown at low incomes~~ ✓ Shows "Somma cuneo fiscale" when taxWedgeExempt > 0.
+- ~~Share link to encode all inputs~~ ✓ Added share button that encodes all state parameters.
+- ~~Fix content contradictions~~ ✓ Updated homepage/esempi examples to match calculator (€1,814, €23,588).
+- ~~Update outdated law~~ ✓ Meal vouchers €10 (was €8), premi 1% (was 10%), removed obsolete decontribuzione 7.19/6.19%.
+- ~~Unique FAQs per page~~ ✓ Moved FAQSchema from layout to homepage + /domande-frequenti only. Fixed dateModified 2027-01-01 → 2026-12-29.
+- Verify official 2027 regional tables.
+- When 2027 law is in Gazzetta Ufficiale: update labels with law number/date.
+
+### P3 — Polish
+- ~~Add reset button to calculator~~ ✓ 3-column layout with Condividi, PDF, Reset buttons.
+- ~~Icon button aria-labels~~ ✓ Added to Share, PDF, Reset buttons.
+- ~~Radiogroup semantics~~ ✓ Toggle component now uses role="radiogroup"/role="radio" with aria-checked and aria-label.
+- ~~Error text announcements~~ ✓ RAL error and fringe benefit warning use role="alert" for screen readers.
+- ~~Responsive nav breakpoint~~ ✓ Mobile menu now triggers at lg (1024px) instead of md (768px), fixing 919px cramped state.
+- ~~Consistent Italian number formatting~~ ✓ Added pct() helper; all percentages now use Italian locale (comma decimal).
+- Performance audit (Lighthouse/PSI not yet measured).
 
 ## Recently completed (Dec 2026)
 - Removed fake AggregateRating 4.8/5 from structured data (Google policy risk).

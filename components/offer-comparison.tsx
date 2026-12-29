@@ -81,37 +81,51 @@ export function OfferComparison() {
       // Calculate total annual value
       const nettoAnnuo = salaryResult.annualNet;
       const buoniPastoAnnui = offer.buoniPasto * 11; // 11 months (not August typically)
-      const totalAnnuo = nettoAnnuo + buoniPastoAnnui + offer.bonus;
+
+      // Bonus taxation: apply ~50% marginal rate (simplified; actual rate depends on bracket)
+      // 2027 premi di risultato: 1% up to €5,000 with conditions, otherwise ordinary taxation
+      const bonusNetto = offer.bonus > 0 ? offer.bonus * 0.50 : 0; // Conservative ~50% kept
+
+      // Cash value = netto + buoni pasto (exempt) + bonus (taxed)
+      const totalCash = nettoAnnuo + buoniPastoAnnui + bonusNetto;
 
       // Smart working savings estimate (transport ~€100/month per day saved)
+      // Shown separately, not mixed with cash value
       const smartWorkingSavings = offer.smartWorking * 100 * 11;
-      const totalConRisparmio = totalAnnuo + smartWorkingSavings;
 
       return {
         offer,
         nettoMensile: salaryResult.monthlyNet,
         nettoAnnuo,
         buoniPastoAnnui,
-        totalAnnuo,
+        bonusNetto,
+        bonusLordo: offer.bonus,
+        totalCash, // Cash value without smart working
         smartWorkingSavings,
-        totalConRisparmio,
         irpef: salaryResult.netIrpef,
         contributiInps: salaryResult.inps,
       };
     });
   }, [offers]);
 
-  // Find best offer
+  // Find best offer (compare cash value only, not subjective smart working savings)
   const bestOfferIndex = useMemo(() => {
     let maxTotal = -Infinity;
-    let bestIndex = 0;
+    let bestIndex = -1; // -1 means tie
+    let tieCount = 0;
+
     results.forEach((r, i) => {
-      if (r.totalConRisparmio > maxTotal) {
-        maxTotal = r.totalConRisparmio;
+      if (r.totalCash > maxTotal) {
+        maxTotal = r.totalCash;
         bestIndex = i;
+        tieCount = 1;
+      } else if (Math.abs(r.totalCash - maxTotal) < 1) {
+        // Within €1 = tie
+        tieCount++;
       }
     });
-    return bestIndex;
+
+    return tieCount > 1 ? -1 : bestIndex; // -1 for tie
   }, [results]);
 
   return (
@@ -120,7 +134,8 @@ export function OfferComparison() {
       <div className="offer-cards" style={{ gridTemplateColumns: `repeat(${offers.length}, 1fr)` }}>
         {offers.map((offer, index) => {
           const result = results[index];
-          const isBest = index === bestOfferIndex;
+          const isBest = index === bestOfferIndex && bestOfferIndex !== -1;
+          const isTie = bestOfferIndex === -1;
 
           return (
             <div key={offer.id} className={`offer-card ${isBest ? "best" : ""}`}>
@@ -128,6 +143,11 @@ export function OfferComparison() {
                 <div className="offer-best-badge">
                   <Trophy className="w-4 h-4" />
                   Più conveniente
+                </div>
+              )}
+              {isTie && index === 0 && (
+                <div className="offer-best-badge" style={{ background: "#666" }}>
+                  Parità
                 </div>
               )}
 
@@ -241,38 +261,33 @@ export function OfferComparison() {
                 </div>
                 {result.buoniPastoAnnui > 0 && (
                   <div className="offer-result-row small">
-                    <span>+ Buoni pasto</span>
+                    <span>+ Buoni pasto (esenti)</span>
                     <strong>+{formatCurrency(result.buoniPastoAnnui)}</strong>
                   </div>
                 )}
-                {offer.welfare > 0 && (
+                {result.bonusLordo > 0 && (
                   <div className="offer-result-row small">
-                    <span>+ Welfare</span>
-                    <strong>+{formatCurrency(offer.welfare)}</strong>
-                  </div>
-                )}
-                {offer.bonus > 0 && (
-                  <div className="offer-result-row small">
-                    <span>+ Bonus</span>
-                    <strong>+{formatCurrency(offer.bonus)}</strong>
+                    <span>+ Bonus ({formatCurrency(result.bonusLordo)} lordo)</span>
+                    <strong>+{formatCurrency(result.bonusNetto)} netto</strong>
                   </div>
                 )}
                 <div className="offer-result-row total">
-                  <span>Totale annuo</span>
-                  <strong>{formatCurrency(result.totalAnnuo)}</strong>
+                  <span>Totale cash annuo</span>
+                  <strong>{formatCurrency(result.totalCash)}</strong>
                 </div>
-                {result.smartWorkingSavings > 0 && (
-                  <div className="offer-result-row savings">
-                    <span>Risparmio smart working</span>
-                    <strong>+{formatCurrency(result.smartWorkingSavings)}</strong>
-                  </div>
-                )}
               </div>
 
               <div className="offer-total">
-                <span>Valore totale stimato</span>
-                <strong>{formatCurrency(result.totalConRisparmio)}</strong>
+                <span>Valore cash</span>
+                <strong>{formatCurrency(result.totalCash)}</strong>
               </div>
+
+              {result.smartWorkingSavings > 0 && (
+                <div className="offer-result-row savings" style={{ marginTop: "0.5rem", padding: "0.5rem", background: "rgba(0,128,0,0.1)", borderRadius: "0.5rem" }}>
+                  <span>Risparmio stimato SW</span>
+                  <strong>+{formatCurrency(result.smartWorkingSavings)}/anno</strong>
+                </div>
+              )}
             </div>
           );
         })}
@@ -294,13 +309,19 @@ export function OfferComparison() {
             <h3>Riepilogo Confronto</h3>
           </div>
           <div className="offer-summary-content">
-            <p>
-              <strong>{results[bestOfferIndex].offer.name}</strong> è la più conveniente con un
-              valore totale stimato di <strong>{formatCurrency(results[bestOfferIndex].totalConRisparmio)}</strong>/anno.
-            </p>
-            {results.length === 2 && (
+            {bestOfferIndex === -1 ? (
+              <p>
+                Le offerte hanno lo stesso valore cash annuo: <strong>{formatCurrency(results[0].totalCash)}</strong>/anno.
+              </p>
+            ) : (
+              <p>
+                <strong>{results[bestOfferIndex].offer.name}</strong> è la più conveniente con un
+                valore cash di <strong>{formatCurrency(results[bestOfferIndex].totalCash)}</strong>/anno.
+              </p>
+            )}
+            {results.length === 2 && bestOfferIndex !== -1 && (
               <p className="offer-diff">
-                Differenza: <strong>{formatCurrency(Math.abs(results[0].totalConRisparmio - results[1].totalConRisparmio))}</strong>/anno
+                Differenza: <strong>{formatCurrency(Math.abs(results[0].totalCash - results[1].totalCash))}</strong>/anno
                 rispetto a {results[bestOfferIndex === 0 ? 1 : 0].offer.name}
               </p>
             )}

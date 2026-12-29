@@ -18,6 +18,21 @@ const nextConfig: NextConfig = {
   // Normalize trailing slashes
   trailingSlash: false,
 
+  // Link headers for agent discovery (RFC 8288)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Link",
+            value: "</.well-known/ai-catalog.json>; rel=\"ai-catalog\"",
+          },
+        ],
+      },
+    ];
+  },
+
   // URL Redirects
   async redirects() {
     return [
@@ -52,6 +67,13 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/chi-siamo", permanent: true },
       { source: "/about-us", destination: "/chi-siamo", permanent: true },
       { source: "/info", destination: "/chi-siamo", permanent: true },
+
+      // Policy page variations
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/cookie", destination: "/cookie-policy", permanent: true },
+      { source: "/cookies", destination: "/cookie-policy", permanent: true },
+      { source: "/terms", destination: "/termini-e-condizioni", permanent: true },
+      { source: "/tos", destination: "/termini-e-condizioni", permanent: true },
     ];
   },
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
-import { BreadcrumbSchema } from "@/components/seo-schemas";
+import { BreadcrumbSchema, FAQSchema } from "@/components/seo-schemas";
 import { Calculator, HelpCircle, Landmark, Percent, PiggyBank, TrendingDown, Users, Wallet, Briefcase, Home, Gift, FileText } from "lucide-react";
 
 export const metadata = {
@@ -143,7 +143,7 @@ const categories = [
       { q: "Il TFR è incluso nel netto?", a: "No. Il TFR viene accantonato (o versato a un fondo pensione) e non arriva in busta paga mensile. Lo ricevi alla fine del rapporto di lavoro." },
       { q: "Quanto è la quota annua di TFR?", a: "Circa il 7,4% della RAL (formula: retribuzione/13,5 − 0,50%). Viene rivalutato ogni anno e tassato separatamente alla liquidazione." },
       { q: "I fringe benefit sono tassati?", a: "Sono esenti fino a 1.000 €/anno (2.000 € con figli a carico, 2024–2027). Oltre la soglia, l'intero importo viene tassato." },
-      { q: "I buoni pasto quanto incidono?", a: "Sono esenti fino a 8 €/giorno se elettronici, 4 € se cartacei. L'eccedenza concorre al reddito imponibile." },
+      { q: "I buoni pasto quanto incidono?", a: "Sono esenti fino a 10 €/giorno se elettronici (dal 2026), 4 € se cartacei. L'eccedenza concorre al reddito imponibile." },
     ],
     link: { href: "/guida-2027", text: "Guida a welfare e benefit →" },
   },
@@ -169,6 +169,7 @@ export default function FAQ() {
         { name: "Home", url: "https://quantoprendonetto.it" },
         { name: "Domande frequenti", url: "https://quantoprendonetto.it/domande-frequenti" }
       ]} />
+      <FAQSchema />
       <main className="standalone-page">
         <section className="shell">
           <div className="standalone-hero">

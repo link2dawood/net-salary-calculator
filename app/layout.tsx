@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
-import { GoogleAnalytics } from "@/components/google-analytics";
-import { WebApplicationSchema, FAQSchema, HowToSchema, OrganizationSchema } from "@/components/seo-schemas";
+import { WebApplicationSchema, HowToSchema, OrganizationSchema } from "@/components/seo-schemas";
 import "./globals.css";
 
 const sans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" });
@@ -86,12 +85,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Structured Data for AI Overview, GEO, AEO optimization */}
         <WebApplicationSchema />
-        <FAQSchema />
         <HowToSchema />
         <OrganizationSchema />
+        {/* FAQSchema moved to pages with visible FAQs (homepage, /domande-frequenti) */}
       </head>
       <body>
-        <GoogleAnalytics />
         {children}
       </body>
     </html>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { euro } from "@/lib/salary";
+import { euro, pct } from "@/lib/salary";
 import { Calculator } from "lucide-react";
 
 export function TredicesimCalculator() {
@@ -26,7 +26,7 @@ export function TredicesimCalculator() {
     const regional = imponibile * 0.017;
 
     const netto = lordoMensile - inps - irpef - regional;
-    const percentuale = (netto / lordoMensile * 100).toFixed(1);
+    const percentuale = netto / lordoMensile * 100;
 
     return {
       lordoMensile,
@@ -36,7 +36,7 @@ export function TredicesimCalculator() {
       regional,
       netto,
       percentuale,
-      marginalRate: (marginalRate * 100).toFixed(0),
+      marginalRate: Math.round(marginalRate * 100),
     };
   }, [ral, apprentice]);
 
@@ -96,7 +96,7 @@ export function TredicesimCalculator() {
             <span>−{euro(result.inps)}</span>
           </div>
           <div className="tredicesima-detail-row">
-            <span>IRPEF ({result.marginalRate}%)</span>
+            <span>IRPEF ({pct(result.marginalRate, 0)})</span>
             <span>−{euro(result.irpef)}</span>
           </div>
           <div className="tredicesima-detail-row">
@@ -104,7 +104,7 @@ export function TredicesimCalculator() {
             <span>−{euro(result.regional)}</span>
           </div>
           <div className="tredicesima-detail-row tredicesima-detail-total">
-            <span>Netto ({result.percentuale}% del lordo)</span>
+            <span>Netto ({pct(result.percentuale)} del lordo)</span>
             <strong>{euro(result.netto)}</strong>
           </div>
         </div>

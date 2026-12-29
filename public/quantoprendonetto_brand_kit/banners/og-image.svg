@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#080B2E"/>
+<circle cx="1104.0" cy="50.4" r="315.0" fill="#17204B" opacity=".55"/>
+<text x="64" y="78" font-family="Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#E64B5D">QUANTO PRENDO NETTO</text>
+<text x="64" y="180" font-family="Inter, Arial, Helvetica, sans-serif" font-size="66" font-weight="750" letter-spacing="-2" fill="#FFFFFF">Calcolo stipendio netto</text>
+<text x="64" y="236" font-family="Inter, Arial, Helvetica, sans-serif" font-size="28" fill="#C7CDE0">Stima il tuo stipendio netto in Italia.</text>
+
+    <g transform="translate(840.0 100.8) scale(1.05)">
+      <rect x="10" y="10" width="260" height="300" rx="24" fill="#FFFFFF"/>
+      <rect x="42" y="48" width="120" height="10" rx="5" fill="#AAB4CD"/>
+      <rect x="42" y="72" width="90" height="8" rx="4" fill="#DCE2EF"/>
+      <text x="138" y="190" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="100" font-weight="700" fill="#080B2E">€</text>
+      <rect x="170" y="115" width="245" height="255" rx="28" fill="#FFFFFF"/>
+      <rect x="196" y="142" width="193" height="45" rx="10" fill="#080B2E"/>
+      <g fill="#DCE2EF"><rect x="198" y="211" width="46" height="40" rx="9"/><rect x="267" y="211" width="46" height="40" rx="9"/><rect x="336" y="211" width="46" height="40" rx="9"/><rect x="198" y="272" width="46" height="40" rx="9"/><rect x="267" y="272" width="46" height="40" rx="9"/></g>
+      <rect x="336" y="272" width="46" height="98" rx="9" fill="#E64B5D"/>
+      <circle cx="70" cy="280" r="55" fill="#E64B5D"/>
+      <path d="M43 299v-24h15v24m12 0v-39h15v39m12 0v-54h15v54" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </g>
+<text x="64" y="602" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="650" fill="#C7CDE0">quantoprendonetto.it</text>
+</svg>

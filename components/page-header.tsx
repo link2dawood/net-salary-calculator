@@ -15,7 +15,7 @@ export function PageHeader({ dark = false }: { dark?: boolean }) {
     <header className={`site-header ${dark ? "home-header" : ""}`}>
       <div className="shell flex h-18 items-center justify-between">
         <BrandLogo light={dark} />
-        <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-semibold lg:flex">
           {links.map(([label, href]) => (
             <Link key={href} href={href}>
               {label}
@@ -23,12 +23,12 @@ export function PageHeader({ dark = false }: { dark?: boolean }) {
           ))}
         </nav>
         <Link
-          className="hidden rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white md:inline-flex"
+          className="hidden rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white lg:inline-flex"
           href="/calcolatore"
         >
           Calcola ora
         </Link>
-        <details className="mobile-menu md:hidden">
+        <details className="mobile-menu lg:hidden">
           <summary aria-label="Apri il menu">
             <Menu />
           </summary>

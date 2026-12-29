@@ -68,7 +68,7 @@ export default function EsempiRalPage() {
             <p className="eyebrow">Tabella di riferimento</p>
             <h1>Esempi: dalla RAL al netto</h1>
             <p className="quick-answer">
-              Quanto netto rimane da 30.000 € di RAL? Circa 1.823 € al mese su 13 mensilità.
+              Quanto netto rimane da 30.000 € di RAL? Circa 1.814 € al mese su 13 mensilità (Lombardia).
               Consulta la tabella per le fasce più cercate e usa il calcolatore per il tuo caso esatto.
             </p>
           </div>

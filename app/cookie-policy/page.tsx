@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BreadcrumbSchema } from "@/components/seo-schemas";
-import { Cookie, Shield, BarChart3, Settings, ExternalLink } from "lucide-react";
+import { Shield, ExternalLink } from "lucide-react";
 
 export const metadata = {
   title: "Cookie Policy",
@@ -50,14 +50,15 @@ export default function CookiePolicy() {
             </p>
           </div>
 
-          <div className="privacy-grid" style={{ marginTop: "2rem" }}>
+          <div className="privacy-grid" style={{ marginTop: "2rem", gridTemplateColumns: "1fr" }}>
             <article className="privacy-card">
               <span><Shield className="size-5" /></span>
               <h2>Cookie tecnici necessari</h2>
               <p>
-                Essenziali per il funzionamento del sito. Permettono la navigazione,
-                l&apos;accesso alle aree sicure e il corretto caricamento delle pagine.
-                Non possono essere disattivati.
+                Questo sito utilizza esclusivamente cookie tecnici essenziali per il
+                funzionamento. Permettono la navigazione, la protezione da attacchi
+                automatizzati e il corretto caricamento delle pagine. Non raccolgono
+                dati personali e non possono essere disattivati.
               </p>
               <div className="cookie-table">
                 <div className="cookie-row">
@@ -71,58 +72,10 @@ export default function CookiePolicy() {
                   <span className="cookie-duration">Sessione</span>
                 </div>
               </div>
-            </article>
-
-            <article className="privacy-card">
-              <span><BarChart3 className="size-5" /></span>
-              <h2>Cookie analitici</h2>
-              <p>
-                Ci aiutano a capire come i visitatori interagiscono con il sito,
-                raccogliendo informazioni in forma anonima e aggregata per migliorare
-                contenuti e funzionalità.
+              <p style={{ marginTop: "1rem", fontSize: "0.85rem", color: "#66677b" }}>
+                Non utilizziamo cookie analitici, di profilazione o di terze parti
+                per finalità pubblicitarie.
               </p>
-              <div className="cookie-table">
-                <div className="cookie-row">
-                  <span className="cookie-name">_ga</span>
-                  <span className="cookie-provider">Google Analytics</span>
-                  <span className="cookie-duration">2 anni</span>
-                </div>
-                <div className="cookie-row">
-                  <span className="cookie-name">_ga_*</span>
-                  <span className="cookie-provider">Google Analytics</span>
-                  <span className="cookie-duration">2 anni</span>
-                </div>
-              </div>
-            </article>
-
-            <article className="privacy-card">
-              <span><Cookie className="size-5" /></span>
-              <h2>Cookie di preferenza</h2>
-              <p>
-                Permettono al sito di ricordare le tue scelte (come la regione selezionata
-                nel calcolatore) per offrirti un&apos;esperienza più personalizzata
-                nelle visite successive.
-              </p>
-              <div className="cookie-table">
-                <div className="cookie-row">
-                  <span className="cookie-name">calculator_prefs</span>
-                  <span className="cookie-provider">quantoprendonetto.it</span>
-                  <span className="cookie-duration">1 anno</span>
-                </div>
-              </div>
-            </article>
-
-            <article className="privacy-card">
-              <span><Settings className="size-5" /></span>
-              <h2>Gestione delle preferenze</h2>
-              <p>
-                Puoi modificare le tue preferenze sui cookie in qualsiasi momento.
-                I cookie tecnici necessari non possono essere disattivati in quanto
-                essenziali per il funzionamento del sito.
-              </p>
-              <button className="cookie-settings-btn" type="button">
-                Gestisci preferenze cookie
-              </button>
             </article>
           </div>
 
@@ -131,18 +84,15 @@ export default function CookiePolicy() {
             <p>
               I cookie tecnici necessari sono installati sulla base del nostro legittimo
               interesse a garantire il funzionamento e la sicurezza del sito (art. 6.1.f GDPR).
-            </p>
-            <p>
-              Per i cookie analitici e di preferenza, la base giuridica è il tuo consenso
-              (art. 6.1.a GDPR), che puoi revocare in qualsiasi momento tramite il pannello
-              di gestione delle preferenze.
+              Non è richiesto il consenso per questi cookie in quanto strettamente necessari
+              per l&apos;erogazione del servizio.
             </p>
 
-            <h2>3. Come disabilitare i cookie dal browser</h2>
+            <h2>3. Come gestire i cookie dal browser</h2>
             <p>
-              Oltre al pannello di gestione, puoi controllare e cancellare i cookie
-              direttamente dalle impostazioni del tuo browser. Tieni presente che
-              disabilitare i cookie tecnici potrebbe compromettere alcune funzionalità del sito.
+              Puoi controllare e cancellare i cookie direttamente dalle impostazioni
+              del tuo browser. Tieni presente che disabilitare i cookie tecnici potrebbe
+              compromettere alcune funzionalità del sito.
             </p>
             <ul className="browser-links">
               <li>
@@ -167,22 +117,14 @@ export default function CookiePolicy() {
               </li>
             </ul>
 
-            <h2>4. Trasferimento dati extra-UE</h2>
-            <p>
-              Alcuni cookie di terze parti (come Google Analytics) potrebbero comportare
-              il trasferimento di dati verso server situati negli Stati Uniti. Google LLC
-              aderisce al Data Privacy Framework UE-USA, garantendo un livello di protezione
-              adeguato ai sensi della decisione di adeguatezza della Commissione Europea.
-            </p>
-
-            <h2>5. Diritti dell&apos;interessato</h2>
+            <h2>4. Diritti dell&apos;interessato</h2>
             <p>
               Ai sensi degli artt. 15-22 del GDPR, hai diritto di accesso, rettifica,
               cancellazione, limitazione del trattamento, portabilità dei dati e opposizione.
               Per esercitare questi diritti, contattaci all&apos;indirizzo indicato di seguito.
             </p>
 
-            <h2>6. Aggiornamenti</h2>
+            <h2>5. Aggiornamenti</h2>
             <p>
               Questa cookie policy può essere aggiornata periodicamente. La data dell&apos;ultimo
               aggiornamento è indicata in cima alla pagina. Ti invitiamo a consultarla
