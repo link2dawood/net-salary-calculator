@@ -138,8 +138,7 @@ This is useful for salary negotiations when you know what you need to take home.
 
 export function GET() {
   const skillsIndex = {
-    $schema:
-      "https://raw.githubusercontent.com/cloudflare/agent-skills-discovery-rfc/main/schema/index.schema.json",
+    $schema: "https://agentskills.io/schema/v0.2.0/index.schema.json",
     skills: skills.map((skill) => ({
       name: skill.name,
       type: skill.type,
