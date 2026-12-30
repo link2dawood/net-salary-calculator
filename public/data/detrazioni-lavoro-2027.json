@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Employment Tax Deductions Italy 2027",
+  "description": "Detrazioni per lavoro dipendente - Italian employment income tax deductions (Art. 13 TUIR)",
+  "source": "Agenzia delle Entrate / TUIR Art. 13",
+  "lastUpdated": "2026-12-30",
+  "currency": "EUR",
+  "taxYear": 2027,
+  "detrazioneLavoroDipendente": {
+    "taperEndIncome": 50000,
+    "brackets": [
+      {
+        "from": 0,
+        "to": 15000,
+        "deduction": 1955,
+        "formula": "1955 (fixed)",
+        "description": "Full deduction for income up to €15,000"
+      },
+      {
+        "from": 15000,
+        "to": 28000,
+        "minDeduction": 1910,
+        "maxDeduction": 3100,
+        "formula": "1910 + 1190 × (28000 - income) / 13000",
+        "description": "Tapered deduction from €15,000 to €28,000"
+      },
+      {
+        "from": 28000,
+        "to": 50000,
+        "minDeduction": 0,
+        "maxDeduction": 1910,
+        "formula": "1910 × (50000 - income) / 22000",
+        "description": "Tapered deduction from €28,000 to €50,000"
+      },
+      {
+        "from": 50000,
+        "to": null,
+        "deduction": 0,
+        "formula": "0",
+        "description": "No employment deduction above €50,000"
+      }
+    ],
+    "bonus65": {
+      "fromIncome": 25000,
+      "toIncome": 35000,
+      "amount": 65,
+      "description": "Additional €65 bonus for income between €25,000 and €35,000"
+    }
+  },
+  "cuneoFiscale": {
+    "description": "Fiscal wedge benefits for low-income workers (trattamento integrativo)",
+    "taxWedgeDeduction": {
+      "maxIncome": 15000,
+      "maxAmount": 1200,
+      "formula": "1200 × (1 - (gross - 8500) / 6500)",
+      "description": "Tax credit up to €1,200 for income up to €15,000"
+    },
+    "taxWedgeExempt": {
+      "maxIncome": 20000,
+      "maxAmount": 1000,
+      "formula": "1000 × (1 - (gross - 8174) / 11826)",
+      "description": "Non-taxable bonus up to €1,000 for income up to €20,000"
+    }
+  }
+}

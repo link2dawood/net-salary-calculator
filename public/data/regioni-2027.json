@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Regional Tax Surcharges Italy 2027",
+  "description": "Addizionale regionale IRPEF - Italian regional income tax surcharges for all 21 regions/provinces",
+  "source": "MEF / Regional government sources",
+  "lastUpdated": "2026-12-30",
+  "currency": "EUR",
+  "taxYear": 2027,
+  "regions": [
+    {
+      "key": "Abruzzo",
+      "label": "Abruzzo",
+      "status": "2026-carryover",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 28000, "rate": 0.0167, "ratePercent": "1.67%" },
+        { "upTo": 50000, "rate": 0.0287, "ratePercent": "2.87%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Basilicata",
+      "label": "Basilicata",
+      "status": "2026-carryover",
+      "method": "flat",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }]
+    },
+    {
+      "key": "Bolzano",
+      "label": "Bolzano (Prov. aut.)",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 50000, "rate": 0.0123, "ratePercent": "1.23%" },
+        { "upTo": null, "rate": 0.0173, "ratePercent": "1.73%" }
+      ],
+      "detrazioni": {
+        "fixed": [
+          { "upToIncome": 90000, "amount": 700 },
+          { "upToIncome": 110000, "amount": 300 }
+        ],
+        "tapered": { "from": 50000, "span": 25000, "cap": 125 }
+      }
+    },
+    {
+      "key": "Calabria",
+      "label": "Calabria",
+      "status": "2026-carryover",
+      "method": "flat",
+      "brackets": [{ "upTo": null, "rate": 0.0173, "ratePercent": "1.73%" }]
+    },
+    {
+      "key": "Campania",
+      "label": "Campania",
+      "status": "2026-carryover",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0173, "ratePercent": "1.73%" },
+        { "upTo": 28000, "rate": 0.0296, "ratePercent": "2.96%" },
+        { "upTo": 50000, "rate": 0.0320, "ratePercent": "3.20%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Emilia-Romagna",
+      "label": "Emilia-Romagna",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0133, "ratePercent": "1.33%" },
+        { "upTo": 28000, "rate": 0.0193, "ratePercent": "1.93%" },
+        { "upTo": 50000, "rate": 0.0263, "ratePercent": "2.63%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Friuli-Venezia Giulia",
+      "label": "Friuli-Venezia Giulia",
+      "status": "2026-carryover",
+      "method": "cliff",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }],
+      "cliffRelief": { "upToIncome": 15000, "rateOnWhole": 0.0070, "ratePercent": "0.70%" }
+    },
+    {
+      "key": "Lazio",
+      "label": "Lazio",
+      "status": "confirmed-2027",
+      "method": "cliff",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0173, "ratePercent": "1.73%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ],
+      "cliffRelief": { "upToIncome": 35000, "rateOnWhole": 0.0173, "ratePercent": "1.73%" }
+    },
+    {
+      "key": "Liguria",
+      "label": "Liguria",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 28000, "rate": 0.0123, "ratePercent": "1.23%" },
+        { "upTo": 50000, "rate": 0.0318, "ratePercent": "3.18%" },
+        { "upTo": null, "rate": 0.0323, "ratePercent": "3.23%" }
+      ]
+    },
+    {
+      "key": "Lombardia",
+      "label": "Lombardia",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0123, "ratePercent": "1.23%" },
+        { "upTo": 28000, "rate": 0.0158, "ratePercent": "1.58%" },
+        { "upTo": 50000, "rate": 0.0172, "ratePercent": "1.72%" },
+        { "upTo": null, "rate": 0.0173, "ratePercent": "1.73%" }
+      ]
+    },
+    {
+      "key": "Marche",
+      "label": "Marche",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0123, "ratePercent": "1.23%" },
+        { "upTo": 28000, "rate": 0.0153, "ratePercent": "1.53%" },
+        { "upTo": 50000, "rate": 0.0170, "ratePercent": "1.70%" },
+        { "upTo": null, "rate": 0.0173, "ratePercent": "1.73%" }
+      ]
+    },
+    {
+      "key": "Molise",
+      "label": "Molise",
+      "status": "2026-carryover",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0203, "ratePercent": "2.03%" },
+        { "upTo": 28000, "rate": 0.0223, "ratePercent": "2.23%" },
+        { "upTo": 50000, "rate": 0.0363, "ratePercent": "3.63%" },
+        { "upTo": null, "rate": 0.0363, "ratePercent": "3.63%" }
+      ]
+    },
+    {
+      "key": "Piemonte",
+      "label": "Piemonte",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0162, "ratePercent": "1.62%" },
+        { "upTo": 28000, "rate": 0.0268, "ratePercent": "2.68%" },
+        { "upTo": 50000, "rate": 0.0331, "ratePercent": "3.31%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Puglia",
+      "label": "Puglia",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0133, "ratePercent": "1.33%" },
+        { "upTo": 28000, "rate": 0.0213, "ratePercent": "2.13%" },
+        { "upTo": 50000, "rate": 0.0323, "ratePercent": "3.23%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Sardegna",
+      "label": "Sardegna",
+      "status": "2026-carryover",
+      "method": "flat",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }]
+    },
+    {
+      "key": "Sicilia",
+      "label": "Sicilia",
+      "status": "confirmed-2027",
+      "method": "flat",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }]
+    },
+    {
+      "key": "Toscana",
+      "label": "Toscana",
+      "status": "confirmed-2027",
+      "method": "marginal",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0142, "ratePercent": "1.42%" },
+        { "upTo": 28000, "rate": 0.0143, "ratePercent": "1.43%" },
+        { "upTo": 50000, "rate": 0.0332, "ratePercent": "3.32%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ]
+    },
+    {
+      "key": "Trento",
+      "label": "Trento (Prov. aut.)",
+      "status": "confirmed-2027",
+      "method": "cliff",
+      "brackets": [
+        { "upTo": 50000, "rate": 0.0123, "ratePercent": "1.23%" },
+        { "upTo": null, "rate": 0.0173, "ratePercent": "1.73%" }
+      ],
+      "exemptionUpTo": 30000
+    },
+    {
+      "key": "Umbria",
+      "label": "Umbria",
+      "status": "confirmed-2027",
+      "method": "cliff",
+      "brackets": [
+        { "upTo": 15000, "rate": 0.0173, "ratePercent": "1.73%" },
+        { "upTo": 28000, "rate": 0.0302, "ratePercent": "3.02%" },
+        { "upTo": 50000, "rate": 0.0312, "ratePercent": "3.12%" },
+        { "upTo": null, "rate": 0.0333, "ratePercent": "3.33%" }
+      ],
+      "cliffRelief": { "upToIncome": 28000, "rateOnWhole": 0.0123, "ratePercent": "1.23%" },
+      "detrazioni": { "fixed": [{ "upToIncome": 50000, "amount": 150 }] }
+    },
+    {
+      "key": "Valle d'Aosta",
+      "label": "Valle d'Aosta",
+      "status": "confirmed-2027",
+      "method": "cliff",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }],
+      "exemptionUpTo": 15000
+    },
+    {
+      "key": "Veneto",
+      "label": "Veneto",
+      "status": "confirmed-2027",
+      "method": "flat",
+      "brackets": [{ "upTo": null, "rate": 0.0123, "ratePercent": "1.23%" }]
+    }
+  ]
+}

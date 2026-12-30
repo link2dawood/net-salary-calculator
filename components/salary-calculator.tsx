@@ -190,6 +190,86 @@ export function SalaryCalculator() {
       printWindow.print();
     }
   }, [s]);
+
+  // WebMCP: Register calculator as a browser tool for AI agents
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const toolDefinition = {
+      name: "calculate_italian_net_salary",
+      title: "Calcola Stipendio Netto",
+      description: "Calculate Italian net salary from gross RAL with IRPEF, INPS, regional/municipal taxes, and deductions",
+      inputSchema: {
+        type: "object",
+        properties: {
+          ral: { type: "number", description: "Gross annual salary (RAL) in euros" },
+          region: { type: "string", description: "Italian region for regional tax calculation" },
+          months: { type: "number", enum: [12, 13, 14], description: "Number of monthly payments" },
+          apprentice: { type: "boolean", description: "Apprenticeship contract (reduced INPS)" },
+          children: { type: "number", description: "Number of dependent children" },
+          municipalRate: { type: "number", description: "Municipal surcharge rate (0-0.8%)" }
+        },
+        required: ["ral"]
+      },
+      annotations: { audience: ["user", "assistant"], readOnlyHint: true },
+      execute: async (params: Record<string, unknown>) => {
+        const inputs: SalaryInputs = {
+          ...initial,
+          ral: Number(params.ral) || initial.ral,
+          region: String(params.region || initial.region),
+          months: Number(params.months) || initial.months,
+          apprentice: Boolean(params.apprentice),
+          permanent: true,
+          days: 365,
+          children: Number(params.children) || 0,
+          childShare: 1,
+          spouse: false,
+          relatives: 0,
+          includeBonus: true,
+          welfare: 0,
+          municipalRate: Number(params.municipalRate) || 0
+        };
+        const result = calculateSalary(inputs);
+        return {
+          monthlyNet: result.monthlyNet,
+          annualNet: result.annualNet,
+          inps: result.inps,
+          grossIrpef: result.grossIrpef,
+          deductions: result.deductions,
+          netIrpef: result.netIrpef,
+          regional: result.regional,
+          municipal: result.municipal,
+          bonus: result.bonus,
+          calculatorUrl: `https://quantoprendonetto.it/calcolatore?ral=${inputs.ral}&region=${inputs.region}`
+        };
+      }
+    };
+
+    // Register with WebMCP (feature-detect both APIs)
+    const registerTool = async () => {
+      try {
+        if ("toolManager" in window && (window as unknown as { toolManager: { registerTool: (tool: unknown) => Promise<void> } }).toolManager) {
+          await (window as unknown as { toolManager: { registerTool: (tool: unknown) => Promise<void> } }).toolManager.registerTool({
+            name: toolDefinition.name,
+            naturalLanguageProperties: {
+              title: toolDefinition.title,
+              description: toolDefinition.description,
+              inputSchema: toolDefinition.inputSchema,
+              annotations: toolDefinition.annotations
+            },
+            execute: toolDefinition.execute
+          });
+        } else if ("modelContext" in document && (document as unknown as { modelContext: { registerTool: (tool: unknown) => Promise<void> } }).modelContext) {
+          await (document as unknown as { modelContext: { registerTool: (tool: unknown) => Promise<void> } }).modelContext.registerTool(toolDefinition);
+        }
+      } catch {
+        // WebMCP not available - silent fail is expected
+      }
+    };
+
+    registerTool();
+  }, []);
+
   const r = useMemo(() => calculateSalary(s), [s]);
   const total = Math.max(1, r.ral + r.fringeExempt); // Taxable fringe is already in taxable base
   const segments = [

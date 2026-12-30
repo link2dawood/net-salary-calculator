@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IRPEF Tax Brackets Italy 2027",
+  "description": "Italian income tax (IRPEF) progressive brackets for tax year 2027. Legge di Bilancio 2027 extended 33% bracket to €55,000.",
+  "source": "Agenzia delle Entrate / L. 199/2025",
+  "lastUpdated": "2026-12-30",
+  "currency": "EUR",
+  "taxYear": 2027,
+  "brackets": [
+    {
+      "from": 0,
+      "to": 28000,
+      "rate": 0.23,
+      "ratePercent": "23%",
+      "taxOnBracket": 6440,
+      "description": "First bracket: 23% on income up to €28,000"
+    },
+    {
+      "from": 28000,
+      "to": 55000,
+      "rate": 0.33,
+      "ratePercent": "33%",
+      "taxOnBracket": 8910,
+      "description": "Second bracket: 33% on income from €28,000 to €55,000"
+    },
+    {
+      "from": 55000,
+      "to": null,
+      "rate": 0.43,
+      "ratePercent": "43%",
+      "taxOnBracket": null,
+      "description": "Third bracket: 43% on income above €55,000"
+    }
+  ],
+  "cumulativeTax": {
+    "at28000": 6440,
+    "at55000": 15350,
+    "formula": "tax = (income <= 28000) ? income * 0.23 : (income <= 55000) ? 6440 + (income - 28000) * 0.33 : 15350 + (income - 55000) * 0.43"
+  }
+}

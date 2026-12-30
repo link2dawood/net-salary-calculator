@@ -415,3 +415,78 @@ export function TaxFactsTable() {
     </div>
   );
 }
+
+export function DatasetSchema() {
+  const datasetData = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Italian Tax Data 2027 - Open Dataset",
+    "alternateName": "Dati Fiscali Italia 2027",
+    "description": "Open dataset containing Italian tax rates for 2027: IRPEF brackets, INPS contribution rates, regional tax surcharges (addizionale regionale) for all 21 regions, and employment deductions (detrazioni lavoro dipendente). Free to use for AI agents, developers, and researchers.",
+    "url": "https://quantoprendonetto.it/data/index.json",
+    "identifier": "quantoprendonetto-tax-data-2027",
+    "keywords": [
+      "IRPEF 2027",
+      "Italian tax rates",
+      "INPS contribution",
+      "addizionale regionale",
+      "detrazioni lavoro dipendente",
+      "cuneo fiscale",
+      "Italian salary calculator data"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Organization",
+      "name": "quantoprendonetto",
+      "url": "https://quantoprendonetto.it"
+    },
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "temporalCoverage": "2027",
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Italy"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://quantoprendonetto.it/data/irpef-2027.json",
+        "name": "IRPEF Tax Brackets 2027"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://quantoprendonetto.it/data/inps-rates.json",
+        "name": "INPS Contribution Rates"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://quantoprendonetto.it/data/regioni-2027.json",
+        "name": "Regional Tax Surcharges"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://quantoprendonetto.it/data/detrazioni-lavoro-2027.json",
+        "name": "Employment Deductions"
+      }
+    ],
+    "measurementTechnique": "Official Italian tax legislation (TUIR, Agenzia delle Entrate, INPS)",
+    "variableMeasured": [
+      "IRPEF tax rate",
+      "INPS contribution rate",
+      "Regional tax surcharge",
+      "Employment deduction amount"
+    ]
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetData) }}
+    />
+  );
+}

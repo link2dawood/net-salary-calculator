@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Italian Tax Data 2027",
+  "description": "Open tax data for Italian salary calculations. Free to use for AI agents, developers, and researchers.",
+  "publisher": "quantoprendonetto.it",
+  "contact": "hi@quantoprendonetto.it",
+  "license": "CC BY 4.0",
+  "lastUpdated": "2026-12-30",
+  "taxYear": 2027,
+  "datasets": [
+    {
+      "name": "irpef-2027",
+      "title": "IRPEF Tax Brackets",
+      "description": "Italian income tax progressive brackets (23%, 33%, 43%)",
+      "url": "https://quantoprendonetto.it/data/irpef-2027.json",
+      "format": "application/json"
+    },
+    {
+      "name": "inps-rates",
+      "title": "INPS Contribution Rates",
+      "description": "Social security employee contribution rates (9.19% standard, 5.84% apprentice)",
+      "url": "https://quantoprendonetto.it/data/inps-rates.json",
+      "format": "application/json"
+    },
+    {
+      "name": "regioni-2027",
+      "title": "Regional Tax Surcharges",
+      "description": "Addizionale regionale IRPEF for all 21 Italian regions with brackets and special rules",
+      "url": "https://quantoprendonetto.it/data/regioni-2027.json",
+      "format": "application/json"
+    },
+    {
+      "name": "detrazioni-lavoro-2027",
+      "title": "Employment Deductions",
+      "description": "Detrazioni per lavoro dipendente - employment tax credits and fiscal wedge benefits",
+      "url": "https://quantoprendonetto.it/data/detrazioni-lavoro-2027.json",
+      "format": "application/json"
+    }
+  ],
+  "relatedResources": [
+    {
+      "name": "Salary Calculator",
+      "url": "https://quantoprendonetto.it/calcolatore",
+      "description": "Interactive gross-to-net salary calculator"
+    },
+    {
+      "name": "Methodology",
+      "url": "https://quantoprendonetto.it/metodologia-e-fonti",
+      "description": "Full methodology and official sources"
+    },
+    {
+      "name": "OpenAPI Spec",
+      "url": "https://quantoprendonetto.it/.well-known/openapi.json",
+      "description": "API documentation for calculator parameters"
+    }
+  ]
+}

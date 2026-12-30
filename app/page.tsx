@@ -4,7 +4,7 @@ import { ArrowRight, BadgeEuro, BriefcaseBusiness, Calculator, CircleDollarSign,
 import { SalaryCalculator } from "@/components/salary-calculator";
 import { PageHeader } from "@/components/page-header";
 import { SiteFooter } from "@/components/site-footer";
-import { BreadcrumbSchema, SpeakableSchema, TaxFactsTable, FinancialCalculatorSchema, FAQSchema } from "@/components/seo-schemas";
+import { BreadcrumbSchema, SpeakableSchema, TaxFactsTable, FinancialCalculatorSchema, FAQSchema, DatasetSchema } from "@/components/seo-schemas";
 
 export default function Home() {
   return <main itemScope itemType="https://schema.org/WebPage">
@@ -19,6 +19,7 @@ export default function Home() {
     />
     <FinancialCalculatorSchema />
     <FAQSchema />
+    <DatasetSchema />
 
     {/* Hidden semantic content for AI extraction - TaxFactsTable contains key data */}
     <TaxFactsTable />

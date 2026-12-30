@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INPS Contribution Rates Italy 2027",
+  "description": "Italian social security (INPS) employee contribution rates for tax year 2027",
+  "source": "INPS / Agenzia delle Entrate",
+  "lastUpdated": "2026-12-30",
+  "currency": "EUR",
+  "taxYear": 2027,
+  "employeeContributions": {
+    "standard": {
+      "rate": 0.0919,
+      "ratePercent": "9.19%",
+      "description": "Standard employee INPS contribution rate"
+    },
+    "apprentice": {
+      "rate": 0.0584,
+      "ratePercent": "5.84%",
+      "description": "Reduced rate for apprenticeship contracts (contratto di apprendistato)"
+    },
+    "additionalAboveThreshold": {
+      "rate": 0.01,
+      "ratePercent": "1%",
+      "threshold": 56224,
+      "thresholdName": "Prima fascia",
+      "description": "Additional 1% contribution on earnings above prima fascia (€56,224 in 2026)"
+    }
+  },
+  "primaFascia": {
+    "year2026": 56224,
+    "description": "Income threshold above which additional 1% INPS is due. 2027 value pending official publication."
+  }
+}
