@@ -1,0 +1,19 @@
+/* TEAM */
+Project: Quanto Prendo Netto
+Site: https://quantoprendonetto.it
+Contact: hi@quantoprendonetto.it
+Location: Italy
+
+/* SITE */
+Last update: 2026-12-30
+Language: Italian
+Standards: HTML5, CSS3, ECMAScript 2024
+Framework: Next.js 16, React 19, TypeScript
+Styling: Tailwind CSS 4
+Components: shadcn/ui, Radix UI
+Hosting: Cloudflare Pages
+
+/* PURPOSE */
+Free Italian salary calculator helping workers understand their net pay.
+Transparent breakdowns of taxes, contributions, and deductions.
+No registration required. No data stored. All calculations in-browser.

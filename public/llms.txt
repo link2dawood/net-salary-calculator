@@ -1,0 +1,37 @@
+# quantoprendonetto.it
+
+> Italian gross-to-net salary calculator for employees, tax year 2027.
+
+## Purpose
+This website helps Italian workers calculate their net salary (stipendio netto) from gross salary (RAL - Reddito Annuo Lordo). It provides transparent breakdowns of INPS contributions, IRPEF tax, regional and municipal surcharges, and all applicable deductions.
+
+## Main Tools
+- /calcolatore - Main salary calculator (RAL to net)
+- /calcolatore-inverso - Reverse calculator (desired net to required RAL)
+- /tredicesima-netta - 13th month salary calculator
+- /tfr-netto - Severance pay (TFR) calculator
+- /confronta-offerte - Job offer comparison tool
+- /flusso-di-cassa - Monthly cash flow visualization
+
+## Guides
+- /guida-2027 - Complete 2027 tax guide
+- /come-funziona - How the calculator works
+- /detrazioni-lavoro-dipendente - Employment deductions explained
+- /addizionali-regionali - Regional tax surcharges by region
+- /come-leggere-busta-paga - How to read an Italian payslip
+- /glossario - Tax and payroll glossary (50+ terms)
+- /ccnl - Italian collective labor contracts overview
+- /domande-frequenti - FAQ (60+ questions)
+
+## Tax Model (2027)
+- IRPEF brackets: 23% to €28,000 | 33% to €55,000 | 43% above
+- INPS employee contribution: 9.19% (5.84% for apprentices)
+- Employment deductions taper from €1,955 to €0 at €50,000 income
+- Fiscal wedge benefits for incomes under €20,000
+
+## Methodology
+Full methodology and official sources at /metodologia-e-fonti
+
+## Contact
+Email: hi@quantoprendonetto.it
+Website: https://quantoprendonetto.it

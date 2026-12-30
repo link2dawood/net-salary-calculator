@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Quanto Prendo Netto",
+  "name_for_model": "italian_salary_calculator",
+  "description_for_human": "Calcola lo stipendio netto dal lordo per dipendenti italiani, anno fiscale 2027.",
+  "description_for_model": "Italian gross-to-net salary calculator for employees. Calculates INPS contributions, IRPEF tax, regional/municipal surcharges, and deductions. Supports standard and apprentice contracts, 12/13/14 monthly payments, meal vouchers, welfare benefits, and fringe benefits. Tax year 2027 with IRPEF brackets: 23% to €28k, 33% to €55k, 43% above.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://quantoprendonetto.it/.well-known/openapi.json"
+  },
+  "logo_url": "https://quantoprendonetto.it/icon.svg",
+  "contact_email": "hi@quantoprendonetto.it",
+  "legal_info_url": "https://quantoprendonetto.it/termini-e-condizioni"
+}

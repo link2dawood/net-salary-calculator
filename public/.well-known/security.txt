@@ -1,0 +1,10 @@
+# Security Policy for quantoprendonetto.it
+
+Contact: mailto:hi@quantoprendonetto.it
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: it, en
+
+# This site is a client-side calculator. No user data is stored on servers.
+# All calculations happen in the browser. No authentication or personal data collection.
+
+Policy: https://quantoprendonetto.it/privacy-policy

@@ -1,0 +1,105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quanto Prendo Netto - Italian Salary Calculator",
+    "description": "Italian gross-to-net salary calculator for employees. This is a client-side calculator - all computations happen in the browser. This OpenAPI spec documents the calculation parameters.",
+    "version": "1.0.0",
+    "contact": {
+      "email": "hi@quantoprendonetto.it"
+    },
+    "license": {
+      "name": "Proprietary"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://quantoprendonetto.it"
+    }
+  ],
+  "paths": {
+    "/calcolatore": {
+      "get": {
+        "operationId": "openCalculator",
+        "summary": "Open the salary calculator",
+        "description": "Opens the main gross-to-net salary calculator. Parameters can be passed via URL query string to pre-fill values.",
+        "parameters": [
+          {
+            "name": "ral",
+            "in": "query",
+            "description": "Gross annual salary (RAL) in euros",
+            "schema": { "type": "number", "minimum": 0, "maximum": 10000000 }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Italian region code for regional tax surcharge",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "mensilita",
+            "in": "query",
+            "description": "Number of monthly payments (12, 13, or 14)",
+            "schema": { "type": "integer", "enum": [12, 13, 14] }
+          },
+          {
+            "name": "contratto",
+            "in": "query",
+            "description": "Contract type: indeterminato (permanent) or determinato (fixed-term)",
+            "schema": { "type": "string", "enum": ["indeterminato", "determinato"] }
+          },
+          {
+            "name": "figli",
+            "in": "query",
+            "description": "Number of dependent children",
+            "schema": { "type": "integer", "minimum": 0 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculator page with pre-filled values"
+          }
+        }
+      }
+    },
+    "/calcolatore-inverso": {
+      "get": {
+        "operationId": "openReverseCalculator",
+        "summary": "Open the reverse calculator",
+        "description": "Calculate required gross salary (RAL) from desired net salary"
+      }
+    },
+    "/tfr-netto": {
+      "get": {
+        "operationId": "openTfrCalculator",
+        "summary": "Open the TFR severance calculator",
+        "description": "Calculate net severance pay (TFR) with separate taxation"
+      }
+    },
+    "/confronta-offerte": {
+      "get": {
+        "operationId": "openComparisonTool",
+        "summary": "Open job offer comparison tool",
+        "description": "Compare multiple job offers including RAL, meal vouchers, welfare, bonuses"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SalaryCalculation": {
+        "type": "object",
+        "properties": {
+          "grossAnnual": { "type": "number", "description": "RAL in euros" },
+          "inpsContribution": { "type": "number", "description": "INPS employee contribution (9.19% or 5.84% for apprentices)" },
+          "taxableIncome": { "type": "number", "description": "Imponibile IRPEF" },
+          "irpefGross": { "type": "number", "description": "IRPEF lorda" },
+          "deductions": { "type": "number", "description": "Total detrazioni" },
+          "irpefNet": { "type": "number", "description": "IRPEF netta" },
+          "regionalSurcharge": { "type": "number", "description": "Addizionale regionale" },
+          "municipalSurcharge": { "type": "number", "description": "Addizionale comunale" },
+          "netAnnual": { "type": "number", "description": "Stipendio netto annuale" },
+          "netMonthly": { "type": "number", "description": "Stipendio netto mensile" }
+        }
+      }
+    }
+  }
+}
