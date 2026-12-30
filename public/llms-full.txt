@@ -15,7 +15,7 @@
 ## Available Tools
 
 ### 1. Main Salary Calculator
-**URL:** /calcolatore
+**URL:** [/calcolatore](https://quantoprendonetto.it/calcolatore)
 **Purpose:** Calculate net salary from gross RAL
 **Inputs:**
 - RAL (Retribuzione Annua Lorda) - €0 to €10,000,000
@@ -49,27 +49,27 @@
 - Effective tax rate
 
 ### 2. Reverse Calculator (Netto → RAL)
-**URL:** /calcolatore-inverso
+**URL:** [/calcolatore-inverso](https://quantoprendonetto.it/calcolatore-inverso)
 **Purpose:** Find the RAL needed for a target net salary
 **Method:** Binary search algorithm to find RAL that produces desired net
 
 ### 3. TFR Calculator
-**URL:** /tfr-netto
+**URL:** [/tfr-netto](https://quantoprendonetto.it/tfr-netto)
 **Purpose:** Calculate severance pay (Trattamento di Fine Rapporto)
 **Inputs:** RAL, years of service, annual revaluation rate
 **Outputs:** Gross TFR, taxes, net TFR
 
 ### 4. Job Offer Comparison
-**URL:** /confronta-offerte
+**URL:** [/confronta-offerte](https://quantoprendonetto.it/confronta-offerte)
 **Purpose:** Compare multiple job offers with different compensation packages
 **Considers:** RAL, meal vouchers, welfare, bonuses, smart working days
 
 ### 5. Cash Flow Visualization
-**URL:** /flusso-di-cassa
+**URL:** [/flusso-di-cassa](https://quantoprendonetto.it/flusso-di-cassa)
 **Purpose:** Month-by-month view of salary payments including 13th/14th month
 
 ### 6. 13th Month Calculator
-**URL:** /tredicesima-netta
+**URL:** [/tredicesima-netta](https://quantoprendonetto.it/tredicesima-netta)
 **Purpose:** Calculate net 13th month salary (lower due to no fiscal wedge benefits)
 
 ## Tax Model Details (2027)
