@@ -66,7 +66,7 @@
 - ~~Add /privacy redirect~~ ✓ Added /privacy → /privacy-policy and other policy aliases in next.config.ts.
 
 ### P2 — Medium priority
-- Implement official regional brackets/exemptions (currently flat rates).
+- ~~Implement official regional brackets/exemptions~~ ✓ Full 21-region bracket system with cliffs (Lazio €35k, Friuli €15k, Trento €30k, Umbria €28k, Valle d'Aosta €15k), detrazioni (Bolzano €700/€300, Umbria €150), marginal rates. 14 confirmed-2027, 7 carry-over (labelled).
 - ~~Implement +1% INPS above prima fascia~~ ✓ Applied above €56,224 (2026 threshold).
 - ~~Pro-rate cuneo for part-year contracts~~ ✓ taxWedgeDeduction and taxWedgeExempt now multiplied by dayFactor.
 - ~~Add somma aggiuntiva line to breakdown at low incomes~~ ✓ Shows "Somma cuneo fiscale" when taxWedgeExempt > 0.

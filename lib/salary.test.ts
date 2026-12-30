@@ -127,20 +127,22 @@ describe("calculateSalary", () => {
     });
   });
 
-  describe("Regional tax", () => {
-    it("should apply Lombardia rate (1.59%)", () => {
+  describe("Regional tax - marginal brackets", () => {
+    it("should apply Lombardia marginal brackets", () => {
       const result = calculateSalary({ ...baseInput, region: "Lombardia", ral: 30000 });
-      // Taxable ~27243, regional = 27243 * 0.0159 = 433.16
-      expect(result.regional).toBeCloseTo(433, 0);
+      // Taxable ~27243: €15k×1.23% + €12,243×1.58% = €184.50 + €193.44 = €377.94
+      expect(result.regional).toBeCloseTo(378, 0);
     });
 
-    it("should apply Molise rate (2.63% - highest)", () => {
+    it("should apply Molise marginal brackets (highest rates)", () => {
       const result = calculateSalary({ ...baseInput, region: "Molise", ral: 30000 });
-      expect(result.regional).toBeCloseTo(716, 0);
+      // Taxable ~27243: €15k×2.03% + €12,243×2.23% = €304.50 + €273.02 = €577.52
+      expect(result.regional).toBeCloseTo(578, 0);
     });
 
-    it("should apply Veneto rate (1.23% - lowest)", () => {
+    it("should apply Veneto flat rate (1.23%)", () => {
       const result = calculateSalary({ ...baseInput, region: "Veneto", ral: 30000 });
+      // Taxable ~27243: flat 1.23% = €335.09
       expect(result.regional).toBeCloseTo(335, 0);
     });
   });

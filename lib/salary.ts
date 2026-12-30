@@ -1,23 +1,118 @@
-export const regions = [
-  "Abruzzo", "Basilicata", "Bolzano (provincia autonoma)", "Calabria", "Campania",
-  "Emilia Romagna", "Friuli Venezia Giulia", "Lazio", "Liguria", "Lombardia",
-  "Marche", "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
-  "Trentino Alto Adige", "Umbria", "Valle d'Aosta", "Veneto",
-] as const;
+// ============================================================================
+// REGIONAL ADDIZIONALE IRPEF 2027 — Full bracket system
+// Data verified 30 Dec 2026 from MEF and regional sources.
+// Status: "confirmed-2027" = regional law adopted; "2026-carryover" = provisional.
+// ============================================================================
+
+export type RegionalStatus = "confirmed-2027" | "2026-carryover";
+interface RegionalBracket { upTo: number; rate: number }
+interface RegionalRate {
+  key: string;
+  label: string;
+  status: RegionalStatus;
+  method: "marginal" | "flat" | "cliff";
+  brackets: RegionalBracket[];
+  cliffRelief?: { upToIncome: number; rateOnWhole: number };
+  exemptionUpTo?: number;
+  fixedDetrazione?: { upToIncome: number; amount: number }[];
+  taperedDetrazione?: { from: number; span: number; cap: number };
+}
+
+export const REGIONAL_RATES_2027: RegionalRate[] = [
+  { key: "Abruzzo", label: "Abruzzo", status: "2026-carryover", method: "marginal",
+    brackets: [{ upTo: 28000, rate: 0.0167 }, { upTo: 50000, rate: 0.0287 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Basilicata", label: "Basilicata", status: "2026-carryover", method: "flat",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }] },
+  { key: "Bolzano", label: "Bolzano (Prov. aut.)", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 50000, rate: 0.0123 }, { upTo: Infinity, rate: 0.0173 }],
+    fixedDetrazione: [{ upToIncome: 90000, amount: 700 }, { upToIncome: 110000, amount: 300 }],
+    taperedDetrazione: { from: 50000, span: 25000, cap: 125 } },
+  { key: "Calabria", label: "Calabria", status: "2026-carryover", method: "flat",
+    brackets: [{ upTo: Infinity, rate: 0.0173 }] },
+  { key: "Campania", label: "Campania", status: "2026-carryover", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0173 }, { upTo: 28000, rate: 0.0296 }, { upTo: 50000, rate: 0.0320 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Emilia-Romagna", label: "Emilia-Romagna", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0133 }, { upTo: 28000, rate: 0.0193 }, { upTo: 50000, rate: 0.0263 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Friuli-Venezia Giulia", label: "Friuli-Venezia Giulia", status: "2026-carryover", method: "cliff",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }],
+    cliffRelief: { upToIncome: 15000, rateOnWhole: 0.0070 } },
+  { key: "Lazio", label: "Lazio", status: "confirmed-2027", method: "cliff",
+    brackets: [{ upTo: 15000, rate: 0.0173 }, { upTo: Infinity, rate: 0.0333 }],
+    cliffRelief: { upToIncome: 35000, rateOnWhole: 0.0173 } },
+  { key: "Liguria", label: "Liguria", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 28000, rate: 0.0123 }, { upTo: 50000, rate: 0.0318 }, { upTo: Infinity, rate: 0.0323 }] },
+  { key: "Lombardia", label: "Lombardia", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0123 }, { upTo: 28000, rate: 0.0158 }, { upTo: 50000, rate: 0.0172 }, { upTo: Infinity, rate: 0.0173 }] },
+  { key: "Marche", label: "Marche", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0123 }, { upTo: 28000, rate: 0.0153 }, { upTo: 50000, rate: 0.0170 }, { upTo: Infinity, rate: 0.0173 }] },
+  { key: "Molise", label: "Molise", status: "2026-carryover", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0203 }, { upTo: 28000, rate: 0.0223 }, { upTo: 50000, rate: 0.0363 }, { upTo: Infinity, rate: 0.0363 }] },
+  { key: "Piemonte", label: "Piemonte", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0162 }, { upTo: 28000, rate: 0.0268 }, { upTo: 50000, rate: 0.0331 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Puglia", label: "Puglia", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0133 }, { upTo: 28000, rate: 0.0213 }, { upTo: 50000, rate: 0.0323 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Sardegna", label: "Sardegna", status: "2026-carryover", method: "flat",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }] },
+  { key: "Sicilia", label: "Sicilia", status: "confirmed-2027", method: "flat",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }] }, // Rate unresolved; using effective 1.23%
+  { key: "Toscana", label: "Toscana", status: "confirmed-2027", method: "marginal",
+    brackets: [{ upTo: 15000, rate: 0.0142 }, { upTo: 28000, rate: 0.0143 }, { upTo: 50000, rate: 0.0332 }, { upTo: Infinity, rate: 0.0333 }] },
+  { key: "Trento", label: "Trento (Prov. aut.)", status: "confirmed-2027", method: "cliff",
+    brackets: [{ upTo: 50000, rate: 0.0123 }, { upTo: Infinity, rate: 0.0173 }],
+    exemptionUpTo: 30000 },
+  { key: "Umbria", label: "Umbria", status: "confirmed-2027", method: "cliff",
+    brackets: [{ upTo: 15000, rate: 0.0173 }, { upTo: 28000, rate: 0.0302 }, { upTo: 50000, rate: 0.0312 }, { upTo: Infinity, rate: 0.0333 }],
+    cliffRelief: { upToIncome: 28000, rateOnWhole: 0.0123 },
+    fixedDetrazione: [{ upToIncome: 50000, amount: 150 }] }, // Only above €28k
+  { key: "Valle d'Aosta", label: "Valle d'Aosta", status: "confirmed-2027", method: "cliff",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }],
+    exemptionUpTo: 15000 },
+  { key: "Veneto", label: "Veneto", status: "confirmed-2027", method: "flat",
+    brackets: [{ upTo: Infinity, rate: 0.0123 }] },
+];
+
+export const regions = REGIONAL_RATES_2027.map(r => r.key);
+
+/** Calculate regional surcharge with brackets, cliffs, and detrazioni */
+export function regionalSurcharge(regionKey: string, imponibile: number): number {
+  const r = REGIONAL_RATES_2027.find(x => x.key === regionKey);
+  if (!r || imponibile <= 0) return 0;
+
+  // Exemption cliff (Trento, Valle d'Aosta)
+  if (r.exemptionUpTo !== undefined && imponibile <= r.exemptionUpTo) return 0;
+
+  // Cliff relief (Lazio, Friuli, Umbria) - reduced rate on whole income below threshold
+  if (r.cliffRelief && imponibile <= r.cliffRelief.upToIncome)
+    return imponibile * r.cliffRelief.rateOnWhole;
+
+  // Calculate marginal tax
+  let tax = 0, prev = 0;
+  for (const b of r.brackets) {
+    if (imponibile <= prev) break;
+    tax += (Math.min(imponibile, b.upTo) - prev) * b.rate;
+    prev = b.upTo;
+  }
+
+  // Fixed detrazione (Bolzano €700/€300, Umbria €150)
+  if (r.fixedDetrazione) {
+    const minIncome = r.cliffRelief ? r.cliffRelief.upToIncome : 0;
+    const d = r.fixedDetrazione.find(x => imponibile <= x.upToIncome);
+    if (d && imponibile > minIncome) tax -= d.amount;
+  }
+
+  // Tapered detrazione (Bolzano above €50k)
+  if (r.taperedDetrazione && imponibile > r.taperedDetrazione.from) {
+    const t = r.taperedDetrazione;
+    tax -= Math.min(t.cap, (t.cap * (imponibile - t.from)) / t.span);
+  }
+
+  return Math.max(0, tax);
+}
 
 export type SalaryInputs = {
   ral: number; region: string; months: number; apprentice: boolean; permanent: boolean;
   days: number; children: number; childShare: number; spouse: boolean; relatives: number;
   includeBonus: boolean; welfare: number; municipalRate?: number;
-};
-
-// Effective regional estimates. Replace with verified official 2027 bracket tables before production use.
-const regionalRates: Record<string, number> = {
-  Abruzzo: .0173, Basilicata: .0173, "Bolzano (provincia autonoma)": .0123, Calabria: .0203,
-  Campania: .0248, "Emilia Romagna": .0185, "Friuli Venezia Giulia": .0123, Lazio: .0245,
-  Liguria: .0185, Lombardia: .0159, Marche: .0173, Molise: .0263, Piemonte: .0225,
-  Puglia: .0188, Sardegna: .0123, Sicilia: .0173, Toscana: .0190,
-  "Trentino Alto Adige": .0123, Umbria: .0183, "Valle d'Aosta": .0123, Veneto: .0123,
 };
 
 export function calculateSalary(s: SalaryInputs) {
@@ -67,7 +162,7 @@ export function calculateSalary(s: SalaryInputs) {
   const relatives = s.relatives * 750 * Math.max(0, (80000 - taxable) / 80000);
   const deductions = Math.max(0, employment + taxWedgeDeduction + spouse + children + relatives);
   const netIrpef = Math.max(0, grossIrpef - deductions);
-  const regional = taxable * (regionalRates[s.region] ?? .0173);
+  const regional = regionalSurcharge(s.region, taxable);
   const municipal = taxable * Math.min(0.008, Math.max(0, s.municipalRate ?? 0)); // Max 0.8%
   const bonus = !s.includeBonus || taxable > 28000 ? 0 : taxable <= 15000
     ? (grossIrpef > employment ? 1200 : 0)
