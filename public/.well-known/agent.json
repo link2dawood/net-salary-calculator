@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agentprotocol.ai/schema/agent.json",
+  "version": "1.0",
+  "name": "Quanto Prendo Netto",
+  "description": "Italian gross-to-net salary calculator for employees, tax year 2027. Calculates INPS, IRPEF, regional/municipal surcharges, and deductions.",
+  "url": "https://quantoprendonetto.it",
+  "capabilities": {
+    "conversation": false,
+    "tool_use": true,
+    "web_browsing": true,
+    "code_execution": false
+  },
+  "tools": [
+    {
+      "name": "salary_calculator",
+      "description": "Calculate Italian net salary from gross annual salary (RAL)",
+      "url": "/calcolatore"
+    },
+    {
+      "name": "reverse_calculator",
+      "description": "Find required RAL from desired net salary",
+      "url": "/calcolatore-inverso"
+    },
+    {
+      "name": "tfr_calculator",
+      "description": "Calculate net severance pay (TFR)",
+      "url": "/tfr-netto"
+    },
+    {
+      "name": "offer_comparison",
+      "description": "Compare multiple job offers",
+      "url": "/confronta-offerte"
+    },
+    {
+      "name": "cashflow",
+      "description": "Monthly cash flow visualization",
+      "url": "/flusso-di-cassa"
+    }
+  ],
+  "content": {
+    "llms_txt": "https://quantoprendonetto.it/llms.txt",
+    "openapi": "https://quantoprendonetto.it/.well-known/openapi.json",
+    "sitemap": "https://quantoprendonetto.it/sitemap.xml"
+  },
+  "contact": {
+    "email": "hi@quantoprendonetto.it"
+  },
+  "language": ["it", "en"],
+  "ai_policy": {
+    "allow_training": true,
+    "allow_indexing": true,
+    "allow_summarization": true
+  }
+}

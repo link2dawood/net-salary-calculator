@@ -26,7 +26,17 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Link",
-            value: "</.well-known/ai-catalog.json>; rel=\"ai-catalog\"",
+            value: [
+              "</.well-known/ai-catalog.json>; rel=\"ai-catalog\"",
+              "</llms.txt>; rel=\"llms-txt\"; type=\"text/plain\"",
+              "</llms-full.txt>; rel=\"llms-full-txt\"; type=\"text/plain\"",
+              "</.well-known/ai-plugin.json>; rel=\"ai-plugin\"; type=\"application/json\"",
+              "</.well-known/agent.json>; rel=\"agent\"; type=\"application/json\"",
+            ].join(", "),
+          },
+          {
+            key: "X-Robots-Tag",
+            value: "all, max-image-preview:large, max-snippet:-1",
           },
         ],
       },

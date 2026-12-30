@@ -1,0 +1,170 @@
+# quantoprendonetto.it — Full LLM Context
+
+> Italian gross-to-net salary calculator for employees, tax year 2027.
+
+## Site Overview
+
+**quantoprendonetto.it** is a free, transparent Italian salary calculator that helps workers understand their take-home pay. All calculations happen client-side in the browser. No data is collected or stored.
+
+### Core Value Proposition
+- Convert RAL (gross annual salary) to net monthly/annual salary
+- Transparent breakdown of all taxes and contributions
+- Updated for 2027 Italian tax law
+- No registration, no ads, no data collection
+
+## Available Tools
+
+### 1. Main Salary Calculator
+**URL:** /calcolatore
+**Purpose:** Calculate net salary from gross RAL
+**Inputs:**
+- RAL (Retribuzione Annua Lorda) - €0 to €10,000,000
+- Region (21 Italian regions with specific tax rates)
+- Municipal surcharge rate (0-0.8%)
+- Contract type: permanent (indeterminato), fixed-term (determinato), apprenticeship (apprendistato)
+- Number of monthly payments: 12, 13, or 14
+- Days worked (for fixed-term contracts)
+- Dependent children count and allocation percentage
+- Dependent spouse (yes/no)
+- Other dependents count
+- Meal vouchers daily value (€0-€15)
+- Working days per month (for meal voucher calculation)
+- Welfare benefits annual amount
+- Fringe benefits annual amount
+
+**Outputs:**
+- Net monthly salary
+- Net annual salary
+- Gross monthly salary
+- INPS contribution amount and rate
+- IRPEF gross tax
+- Employment deductions (detrazione lavoro dipendente)
+- Fiscal wedge benefits (cuneo fiscale)
+- Spouse deduction
+- Child deduction
+- Other dependents deduction
+- Net IRPEF
+- Regional surcharge (by region brackets)
+- Municipal surcharge
+- Effective tax rate
+
+### 2. Reverse Calculator (Netto → RAL)
+**URL:** /calcolatore-inverso
+**Purpose:** Find the RAL needed for a target net salary
+**Method:** Binary search algorithm to find RAL that produces desired net
+
+### 3. TFR Calculator
+**URL:** /tfr-netto
+**Purpose:** Calculate severance pay (Trattamento di Fine Rapporto)
+**Inputs:** RAL, years of service, annual revaluation rate
+**Outputs:** Gross TFR, taxes, net TFR
+
+### 4. Job Offer Comparison
+**URL:** /confronta-offerte
+**Purpose:** Compare multiple job offers with different compensation packages
+**Considers:** RAL, meal vouchers, welfare, bonuses, smart working days
+
+### 5. Cash Flow Visualization
+**URL:** /flusso-di-cassa
+**Purpose:** Month-by-month view of salary payments including 13th/14th month
+
+### 6. 13th Month Calculator
+**URL:** /tredicesima-netta
+**Purpose:** Calculate net 13th month salary (lower due to no fiscal wedge benefits)
+
+## Tax Model Details (2027)
+
+### IRPEF Brackets (National Income Tax)
+| Income Range | Rate |
+|-------------|------|
+| €0 - €28,000 | 23% |
+| €28,001 - €55,000 | 33% |
+| Above €55,000 | 43% |
+
+*Note: The €55,000 threshold is from Legge di Bilancio 2027 (approved by Senate 29 Dec 2026, awaiting Gazzetta Ufficiale publication). Previous threshold was €50,000.*
+
+### INPS Contributions (Social Security)
+- Standard employees: 9.19% of gross
+- Apprentices: 5.84% of gross
+- Additional 1% above €56,224 (prima fascia)
+
+### Employment Deduction (Detrazione Lavoro Dipendente)
+Tapers from €1,955 at €0 income to €0 at €50,000 income.
+
+Formula for income €15,000-€28,000:
+```
+€1,910 + €1,190 × (€28,000 - income) / €13,000
+```
+
+Formula for income €28,000-€50,000:
+```
+€1,910 × (€50,000 - income) / €22,000
+```
+
+### Fiscal Wedge Benefits (Cuneo Fiscale)
+For income under €20,000:
+- Tax exemption (Somma esente) up to €1,000
+- Taxable bonus for remaining amount
+
+### Regional Surcharges
+Each of Italy's 21 regions has specific tax brackets. Examples:
+- Lombardia: 1.23% flat up to €15,000, then 1.73%
+- Lazio: 1.73% flat, with €35,000 cliff (amounts above fully taxed at higher rate)
+- Calabria: Progressive from 0.68% to 2.03%
+
+### Municipal Surcharges
+User-entered flat rate between 0% and 0.8% (varies by municipality).
+
+## Guides and Reference Content
+
+| URL | Topic |
+|-----|-------|
+| /guida-2027 | Complete 2027 tax guide |
+| /come-funziona | How the calculator works |
+| /detrazioni-lavoro-dipendente | Employment deductions explained |
+| /addizionali-regionali | Regional tax rates for all 21 regions |
+| /come-leggere-busta-paga | How to read an Italian payslip |
+| /glossario | 50+ tax and payroll terms |
+| /ccnl | Italian collective labor contracts |
+| /domande-frequenti | 60+ FAQs |
+| /metodologia-e-fonti | Methodology and official sources |
+| /esempi-ral | RAL-to-net examples for common salaries |
+
+## Example Calculations
+
+### Example 1: €30,000 RAL in Lombardia
+- Monthly net: ~€1,814
+- Annual net: ~€23,588
+- INPS: €2,757
+- IRPEF net: ~€2,900
+- Regional surcharge: ~€380
+
+### Example 2: €50,000 RAL in Lazio
+- Monthly net: ~€2,650
+- Annual net: ~€34,450
+- Effective tax rate: ~31%
+
+## Technical Details
+
+- Framework: Next.js 16, React 19
+- Calculations: Client-side JavaScript (lib/salary.ts)
+- No backend API (all logic in browser)
+- No cookies except Cloudflare technical cookies
+- No user accounts or data storage
+
+## Contact
+
+- Email: hi@quantoprendonetto.it
+- Website: https://quantoprendonetto.it
+- Methodology: /metodologia-e-fonti
+
+## Official Sources
+
+- Agenzia delle Entrate (Italian Revenue Agency)
+- INPS (National Social Security Institute)
+- Legge 30 dicembre 2024, n. 207 (Legge di Bilancio 2025)
+- Legge di Bilancio 2027 (pending Gazzetta Ufficiale)
+
+## Disclaimer
+
+This calculator provides estimates for informational purposes. It is not professional tax or financial advice. Always consult a commercialista (accountant) for official tax calculations.
